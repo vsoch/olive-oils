@@ -1,0 +1,44 @@
+---
+layout: null
+---
+[
+{%- assign first = true -%}
+{%- for oil in site.oils -%}
+  {%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {%- assign seals = oil.certifications | join: " " -%}
+  {
+    "kind": "Bottle",
+    "title": {{ oil.title | jsonify }},
+    "url": {{ oil.url | relative_url | jsonify }},
+    "where": {{ oil.country | jsonify }},
+    "summary": {{ oil.summary | jsonify }},
+    "text": {{ oil.producer | append: " " | append: oil.country | append: " " | append: oil.region | append: " " | append: oil.harvest | append: " " | append: oil.acquired_from | append: " " | append: oil.my_notes | append: " " | append: oil.content | strip_html | normalize_whitespace | jsonify }},
+    "tags": {{ oil.cultivars | join: " " | append: " " | append: seals | strip | jsonify }}
+  }
+{%- endfor -%}
+{%- for place in site.places -%}
+  {%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {
+    "kind": "Place",
+    "title": {{ place.title | jsonify }},
+    "url": {{ place.url | relative_url | jsonify }},
+    "where": {{ place.city | append: ", " | append: place.region | jsonify }},
+    "summary": {{ place.kind | jsonify }},
+    "text": {{ place.country | append: " " | append: place.producer | append: " " | append: place.content | strip_html | normalize_whitespace | jsonify }},
+    "tags": ""
+  }
+{%- endfor -%}
+{%- for article in site.learning -%}
+  {%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {
+    "kind": "Learning",
+    "title": {{ article.title | jsonify }},
+    "url": {{ article.url | relative_url | jsonify }},
+    "where": "",
+    "summary": {{ article.summary | jsonify }},
+    "text": {{ article.content | strip_html | normalize_whitespace | jsonify }},
+    "tags": ""
+  }
+{%- endfor -%}
+
+]

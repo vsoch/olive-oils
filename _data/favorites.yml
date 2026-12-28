@@ -1,0 +1,123 @@
+# My favorites, month by month. The last month in the list is the current
+# favorite, and its first pick is the one shown on the main page.
+#
+#   name   the oil, as I would say it
+#   oil    the name of its page in _oils/ (without .md). Leave it empty when
+#          there is no page yet; the name still shows, just without a picture.
+#   note   optional, a few words of my own
+
+months:
+  - month: 2026-02-01
+    picks:
+      - name: "Olivie Plus 30x"
+        oil: olivie-plus-30x
+        note: ""
+
+  - month: 2026-03-01
+    picks:
+      - name: "Sigona's Market Arbequina"
+        oil: sigonas-arbequina-california
+        note: ""
+
+  - month: 2026-04-01
+    picks:
+      - name: "Aivalos"
+        oil: aivalos
+        note: "It tasted like pineapple."
+      - name: "Sciabica's Mission"
+        oil: sciabica-mission-arbequina-buttery-sweet
+        note: "It tasted like butter."
+
+  - month: 2026-05-01
+    picks:
+      - name: "Oliviers & Co Classique"
+        oil: oliviers-co-la-classique
+        note: "It tasted like arugula."
+
+  - month: 2026-06-01
+    picks:
+      - name: "Castillo de Canena Arbequina, smoked"
+        oil: castillo-de-canena-arbequina-oak-smoked
+        note: "The blue bottle."
+      - name: "Castillo de Canena Family Reserve Arbequina"
+        oil: castillo-de-canena-family-reserve-arbequina
+        note: "It was very spicy."
+      - name: "Nash's Sevillano"
+        oil: nashs-sevillano
+        note: ""
+      - name: "Nash's Mission"
+        oil: nashs-mission
+        note: ""
+
+  - month: 2026-07-01
+    picks:
+      - name: "Sindyanna of Galilee Extra Peaceful"
+        oil: sindyanna-extra-peaceful
+        note: ""
+      - name: "Sindyanna of Galilee Extra Unified"
+        oil: sindyanna-extra-unified
+        note: ""
+
+  - month: 2026-08-01
+    picks:
+      - name: "43 Ranch Helen's Blend"
+        oil: 43-ranch-helens-blend
+        note: "From my road trip to Southern California."
+
+  - month: 2026-09-01
+    picks:
+      - name: "Centonze"
+        oil: centonze-case-di-latomie
+        note: "The small flat bottle that I bought at Eataly in Toronto."
+
+  - month: 2026-10-01
+    picks:
+      - name: "Fresh Press Greek"
+        oil: fresh-press-greek
+        note: "The blue tin. From Sprouts, and priced great for the flavor."
+
+  - month: 2026-11-01
+    picks:
+      - name: "43 Ranch Olio Nuovo"
+        oil: 43-ranch-olio-nuovo
+        note: "I have gone through an entire large tin."
+
+  - month: 2026-12-01
+    picks:
+      - name: "Sciabica's Sevillano Olio Nuovo"
+        oil: sciabica-sevillano-olio-nuovo
+        note: "I am on my third box."
+
+# Awards, at the bottom of the favorites page.
+awards:
+  - award: "Most peppery, first place"
+    name: "Muraglia Coratina, the fish bottle"
+    oil: muraglia-fruttato-intenso-coratina
+    note: "A VERY peppery bite, but it hits you after you have sort of finished, as a surprise. It's lovely."
+  - award: "Most peppery, second place"
+    name: "La Tourangelle Regenerative"
+    oil: la-tourangelle-regenerative
+    note: "It was in first place until the fish came along."
+
+# The green ranking: oils that are clearly green, greenest first.
+green:
+  - name: "Oro del Desierto 1/10"
+    oil: oro-del-desierto-1-10
+    note: "The Novello that arrived in November. It is the only one so far that is clearly green."
+
+# My favorite country, spelled the way the oil pages spell it.
+country: "Spain"
+
+# My favorite producers, in order. `place` is the name of a page in _places/,
+# and `producer` is the name on the oil pages when it is longer than `name`.
+producers:
+  - name: "43 Ranch"
+    place: 43-ranch-san-ardo
+  - name: "Sciabica's"
+    place: sciabicas-modesto
+  - name: "Castillo de Canena"
+  - name: "La Tourangelle"
+    note: "I need to make a trip there!"
+  - name: "Frantoi Cutrera"
+  - name: "San Giuliano"
+    producer: "San Giuliano (Domenico Manca)"

@@ -1,0 +1,35 @@
+---
+title: The shelf
+permalink: /shelf/
+---
+<section class="intro">
+  <h1>The shelf</h1>
+  <p>Every so often I take a picture of the whole collection and count. Some
+  bottles are full, some I am in the middle of, and a lot of them are empty
+  because I cannot bring myself to throw out a pretty bottle. I have gotten
+  rid of some along the way, so the real number is higher.</p>
+</section>
+
+<p class="count">Want to know how many liters and calories that is? I did too. It is on the <a href="{{ '/stats/' | relative_url }}">stats page</a>.</p>
+
+{% assign entries = site.data.shelf | reverse %}
+{% for entry in entries %}
+<section class="shelf-entry">
+  <header>
+    <h2>{{ entry.date | date: "%B %-d, %Y" }}</h2>
+    <p class="shelf-count">{% if entry.approx %}About {% endif %}{{ entry.count }} bottles{% if entry.range %} <span>(somewhere from {{ entry.range }})</span>{% endif %}</p>
+    {% if entry.note %}<p class="count">{{ entry.note | escape }}</p>{% endif %}
+  </header>
+  {% if entry.photos and entry.photos.size > 0 %}
+  <div class="photos">
+    {% for photo in entry.photos %}
+    <figure>
+      <a href="{{ '/assets/photos/shelf/' | append: photo | relative_url }}">
+        <img src="{{ '/assets/photos/shelf/' | append: photo | relative_url }}" alt="The shelf on {{ entry.date | date: '%B %-d, %Y' }}" loading="lazy">
+      </a>
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endfor %}

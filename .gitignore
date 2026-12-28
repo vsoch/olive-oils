@@ -1,0 +1,22 @@
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock
+
+# Python environment for scripts/
+.venv/
+__pycache__/
+
+# Contact sheets and previews made by scripts/inbox.py
+.work/
+
+# Photos as they came off the camera. They carry EXIF data, which can
+# include where the photo was taken, so they are never committed. Only the
+# resized, EXIF-free copies under assets/photos/ are published.
+inbox/*
+!inbox/README.md
+originals/*
+!originals/README.md

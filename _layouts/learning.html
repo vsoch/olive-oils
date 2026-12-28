@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="learning">
+  <p class="eyebrow"><a href="{{ '/learning/' | relative_url }}">Learning</a></p>
+  <h1>{{ page.title | escape }}</h1>
+
+  <div class="learning-body">
+    {{ content }}
+  </div>
+
+  {% if page.sources and page.sources.size > 0 %}
+  <section class="sources">
+    <h2>Sources</h2>
+    <ul>
+      {% for source in page.sources %}<li><a href="{{ source.url }}">{{ source.title | escape }}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <p class="back"><a href="{{ '/learning/' | relative_url }}">← All of the learning</a></p>
+</article>

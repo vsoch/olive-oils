@@ -1,0 +1,64 @@
+---
+title: "Caps and corks"
+summary: "Every kind of top on my shelf, and where cork comes from. (It is a tree!)"
+order: 1
+sources:
+  - title: "Cork (material), Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Cork_(material)"
+  - title: "University of Washington Botanic Gardens: plant profile, Quercus suber"
+    url: "https://botanicgardens.uw.edu/about/blog/2019/06/06/june-2019-plant-profile-quercus-suber/"
+  - title: "Kandacork: olive oil flow control closures (a company that sells them)"
+    url: "https://www.kandacork.com/olive-oil-flow-control-closure-guide-anti-drip-pourers-ropp-caps-custom-bottle-closures/"
+---
+{%- assign with_top = site.oils | where_exp: "o", "o.closure_type" | where_exp: "o", "o.closure_type != ''" -%}
+
+<section class="intro">
+  <p>Every bottle opens a little differently. Some have a cork, some have a
+  spout that pops up, one is a box with a tap. This page is all of the tops
+  on my shelf, sorted by kind. Click a picture to see it bigger.</p>
+  <p class="count">{{ with_top.size }} tops so far, out of {{ site.oils.size }} oils.</p>
+</section>
+
+{% for kind in site.data.closures %}
+  {%- assign oils = with_top | where: "closure_type", kind.type | sort: "title" -%}
+  {% if oils.size > 0 %}
+<section class="tops-kind">
+  <h2>{{ kind.title | escape }} <span class="tops-n">{{ oils.size }}</span></h2>
+  {% if kind.text and kind.text != "" %}<p class="tops-text">{{ kind.text | escape }}</p>{% endif %}
+  <div class="photos tops-photos">
+    {% for oil in oils %}
+    <figure>
+      {% if oil.photos.top %}
+      {%- capture src -%}{{ '/assets/photos/' | append: oil.slug | append: '/' | append: oil.photos.top | relative_url }}{%- endcapture -%}
+      <a href="{{ src }}"><img src="{{ src }}" alt="The top of the {{ oil.title | escape }} bottle" loading="lazy"></a>
+      {% else %}
+      <div class="card-blank" aria-hidden="true"></div>
+      {% endif %}
+      <figcaption><a href="{{ oil.url | relative_url }}">{{ oil.title | escape }}</a>{% if oil.closure and oil.closure != "" %}<br>{{ oil.closure | escape }}{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+  {% endif %}
+{% endfor %}
+
+<section class="tops-kind tops-cork">
+  <h2>A little about cork</h2>
+  <p>I did not know this until I looked it up: cork is the bark of a tree!
+  It comes from the cork oak, which grows around the western Mediterranean,
+  in Portugal, Spain, southern France, Morocco, Algeria and Tunisia. About
+  half of the world's cork comes from Portugal.</p>
+  <p>Nobody cuts the tree down. The bark is taken off by hand in big
+  sections, in the summer, and then it grows back. A tree has to be about 25
+  years old before the first time. After that it is left alone for nine
+  years or more before the next one.</p>
+  <p>The first two harvests are rough and go into things like flooring. It
+  is the third harvest, when the tree is in its forties, that is good
+  enough to make a stopper. From then on a tree can be harvested about
+  every nine or ten years for something like 200 years. </p>
+  <p>Why cork? It squeezes down when you push it into the neck and then
+  springs back out to fill the space, which matters because glass bottle
+  necks are not all exactly the same size. And it barely lets liquid
+  through. Some stoppers are one piece of bark, and some are made of cork
+  crumbs pressed together.</p>
+</section>

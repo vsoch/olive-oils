@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/olive.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="{{ '/' | relative_url }}"><img src="{{ '/assets/olive.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
+      <nav aria-label="Site">
+        <a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.collection == "oils" %} aria-current="{% if page.url == "/" %}page{% else %}true{% endif %}"{% endif %}>Bottles</a>
+        <a href="{{ '/favorites/' | relative_url }}"{% if page.url == "/favorites/" %} aria-current="{% if page.url == "/favorites/" %}page{% else %}true{% endif %}"{% endif %}>Favorites</a>
+        <a href="{{ '/places/' | relative_url }}"{% if page.url contains "/places/" %} aria-current="{% if page.url == "/places/" %}page{% else %}true{% endif %}"{% endif %}>Places</a>
+        <a href="{{ '/learning/' | relative_url }}"{% if page.url contains "/learning/" %} aria-current="{% if page.url == "/learning/" %}page{% else %}true{% endif %}"{% endif %}>Learning</a>
+        <a href="{{ '/shelf/' | relative_url }}"{% if page.url == "/shelf/" %} aria-current="{% if page.url == "/shelf/" %}page{% else %}true{% endif %}"{% endif %}>Shelf</a>
+        <a href="{{ '/stats/' | relative_url }}"{% if page.url == "/stats/" %} aria-current="{% if page.url == "/stats/" %}page{% else %}true{% endif %}"{% endif %}>Stats</a>
+        <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="{% if page.url == "/timeline/" %}page{% else %}true{% endif %}"{% endif %}>Timeline</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="{% if page.url == "/about/" %}page{% else %}true{% endif %}"{% endif %}>About</a>
+        <form class="site-search" action="{{ '/search/' | relative_url }}" method="get" role="search">
+          <input type="search" name="q" placeholder="Search" aria-label="Search the site">
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  {% if page.banner %}<img class="banner" src="{{ '/assets/photos/' | append: page.banner | relative_url }}" alt="{{ page.banner_alt | escape }}"{% if page.banner_focus %} style="object-position: {{ page.banner_focus }}{% if page.banner_shape %}; aspect-ratio: {{ page.banner_shape }}{% endif %}"{% endif %}>{% endif %}
+
+  <main class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>All of these bottles have been on my shelf or my desk at one point. The rest of what I do is at
+      <a href="{{ site.main_site }}">vsoch.github.io</a>.</p>
+    </div>
+  </footer>
+  <script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+---
+title: Favorites
+permalink: /favorites/
+---
+{%- assign months = site.data.favorites.months | sort: "month" -%}
+{%- assign current = months | last -%}
+
+
+<section class="fav-month fav-current">
+  <p class="eyebrow">My current favorite · {{ current.month | date: "%B %Y" }}</p>
+  <ul class="picks">
+    {% for pick in current.picks %}{% include pick.html pick=pick %}{% endfor %}
+  </ul>
+</section>
+
+<section class="intro">
+  <h1>Favorites</h1>
+  <p>My favorite changes about once a month. The one at the top is
+  what I am reaching for right now. Then it is every month before it, back to
+  February 2026, when I started.</p>
+</section>
+
+{% assign newest_first = months | reverse %}
+{% for m in newest_first offset: 1 %}
+<section class="fav-month">
+  <h2>{{ m.month | date: "%B %Y" }}</h2>
+  <ul class="picks">
+    {% for pick in m.picks %}{% include pick.html pick=pick %}{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+{% if site.data.favorites.producers and site.data.favorites.producers.size > 0 %}
+<section class="fav-month">
+  <h2>My favorite producers</h2>
+  <ol class="fav-producers">
+    {% for producer in site.data.favorites.producers %}
+      {%- assign place_page = nil -%}
+      {%- if producer.place and producer.place != "" -%}
+        {%- for place in site.places -%}{%- if place.slug == producer.place -%}{%- assign place_page = place -%}{%- endif -%}{%- endfor -%}
+      {%- endif -%}
+    <li>{% if place_page %}<a href="{{ place_page.url | relative_url }}">{{ producer.name | escape }}</a>{% else %}{{ producer.name | escape }}{% endif %}{%- assign maker = producer.producer | default: producer.name -%}{%- assign theirs = site.oils | where: "producer", maker %} <a class="fav-note" href="{{ '/' | relative_url }}?producer={{ maker | url_encode }}#filters">{{ theirs.size }} oils</a>{% if producer.note %} <span class="fav-note">{{ producer.note | escape }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if site.data.favorites.country %}
+{%- assign mine = site.oils | where: "country", site.data.favorites.country -%}
+<section class="fav-month">
+  <h2>My favorite country</h2>
+  <p><a href="{{ '/' | relative_url }}?country={{ site.data.favorites.country | url_encode }}#filters">{{ site.data.favorites.country }}</a>. I have {{ mine.size }} oils from there.</p>
+</section>
+{% endif %}
+
+{% if site.data.favorites.green and site.data.favorites.green.size > 0 %}
+<section class="fav-month">
+  <h2>The green ranking</h2>
+  <p>The ones that are clearly green. So far there is only one!</p>
+  <ol class="picks">
+    {% for g in site.data.favorites.green %}{% include pick.html pick=g %}{% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if site.data.favorites.awards and site.data.favorites.awards.size > 0 %}
+<section class="fav-month fav-awards">
+  <h2>Awards</h2>
+  <ul class="picks">
+    {% for a in site.data.favorites.awards %}{% include pick.html pick=a award=a.award %}{% endfor %}
+  </ul>
+</section>
+{% endif %}

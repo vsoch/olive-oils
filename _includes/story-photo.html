@@ -1,0 +1,8 @@
+{%- comment -%}
+  One of my pictures inside a page's text. Pass: file, and optionally
+  caption and alt. The file lives in assets/photos/<this page's name>/,
+  or in assets/photos/<dir>/ when dir is given.
+{%- endcomment -%}
+{%- assign dir = include.dir | default: page.slug -%}
+{%- capture src -%}{{ '/assets/photos/' | append: dir | append: '/' | append: include.file | relative_url }}{%- endcapture -%}
+<figure class="story-photo"><a href="{{ src }}"><img src="{{ src }}" alt="{{ include.alt | default: '' | escape }}" loading="lazy"></a>{% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}</figure>

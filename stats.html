@@ -1,0 +1,115 @@
+---
+title: Stats
+permalink: /stats/
+---
+{%- assign c = site.data.stats -%}
+{%- assign latest = site.data.shelf | last -%}
+
+{%- comment -%} What the pages add up to: every oil with a size, times its bottles. {%- endcomment -%}
+{%- assign cat_bottles = 0 -%}{%- assign cat_ml = 0 -%}{%- assign cat_oils = 0 -%}
+{%- assign last_acquired = c.started -%}
+{%- for oil in site.oils -%}{%- if oil.ml -%}
+  {%- assign n = oil.bottles | default: 1 -%}
+  {%- assign cat_oils = cat_oils | plus: 1 -%}
+  {%- assign cat_bottles = cat_bottles | plus: n -%}
+  {%- assign cat_ml = oil.ml | times: n | plus: cat_ml -%}
+{%- endif -%}{%- endfor -%}
+
+{%- comment -%}
+  The whole collection: the bottles with pages at the size on their labels,
+  and every other bottle at an average. The average is a guess until enough
+  bottles have pages, then it is the average of the ones with pages. Boxes
+  and big tins (a liter or more) are left out of the average so three boxes
+  do not make every bottle look bigger.
+{%- endcomment -%}
+{%- assign small_bottles = 0 -%}{%- assign small_ml = 0 -%}
+{%- for oil in site.oils -%}{%- if oil.ml and oil.ml < 1000 -%}
+  {%- assign n = oil.bottles | default: 1 -%}
+  {%- assign small_bottles = small_bottles | plus: n -%}
+  {%- assign small_ml = oil.ml | times: n | plus: small_ml -%}
+{%- endif -%}{%- endfor -%}
+{%- assign avg_ml = c.guess_ml_per_bottle -%}{%- assign avg_is_real = false -%}
+{%- if small_bottles >= c.min_bottles_for_average -%}
+  {%- assign avg_ml = small_ml | divided_by: small_bottles -%}{%- assign avg_is_real = true -%}
+{%- endif -%}
+{%- assign rest = latest.count | minus: cat_bottles -%}
+{%- if rest < 0 -%}{%- assign rest = 0 -%}{%- endif -%}
+{%- assign shelf_ml = rest | times: avg_ml | plus: cat_ml -%}
+{%- assign shelf_bottles = cat_bottles | plus: rest -%}
+
+{%- comment -%} The period: from the first photo to the latest shelf count. {%- endcomment -%}
+{%- assign start_s = c.started | date: "%s" | plus: 0 -%}
+{%- assign end_s = latest.date | date: "%s" | plus: 0 -%}
+{%- assign days = end_s | minus: start_s | divided_by: 86400 -%}
+
+<section class="intro">
+  <h1>Stats</h1>
+  <p>How much olive oil is this, really? Here is my best estimate in liters,
+  calories and fat, and what that works out to per month and per week. I
+  started eating olive oil like this in February 2026.</p>
+  <p>If anything these numbers are low. I do not always write down a repeat
+  bottle, and some that I finished and got rid of are not counted.</p>
+</section>
+
+{% if rest > 0 %}
+{% capture shelf_note %}{{ latest.count }} bottles counted {% if latest.by == "hand" %}by hand{% else %}from the shelf photo{% endif %} on {{ latest.date | date: "%B %-d, %Y" }}{% if latest.range %} (somewhere from {{ latest.range }}){% endif %}. The {{ cat_bottles }} that have pages are counted at the size on their labels. The other {{ rest }} are counted at {{ avg_ml }} ml each, {% if avg_is_real %}which is the average of the regular bottles that have pages{% else %}which is a guess until more bottles have pages{% endif %}. Averages are over the {{ days }} days from {{ c.started | date: "%B %-d" }} to {{ latest.date | date: "%B %-d, %Y" }}.{% endcapture %}
+{% include stats-block.html title="The whole collection, estimated" note=shelf_note bottles=shelf_bottles ml=shelf_ml days=days approx=latest.approx %}
+
+{% capture cat_note %}{{ cat_oils }} oils have pages so far, covering {{ cat_bottles }} of the roughly {{ latest.count }} bottles. These use the size printed on each label, so they are exact for the bottles they cover, and they will grow as I add pages. Averages are over the same {{ days }} days.{% endcapture %}
+{% include stats-block.html title="The ones with pages, from their labels" note=cat_note bottles=cat_bottles ml=cat_ml days=days approx=false %}
+{% else %}
+{% capture cat_note %}{{ cat_oils }} oils have pages, and together they are {{ cat_bottles }} bottles, at the sizes on their labels. I counted {{ latest.count }} by hand on {{ latest.date | date: "%B %-d, %Y" }}. The pages have more because some of the bottles are finished or given away. Averages are over the {{ days }} days from {{ c.started | date: "%B %-d" }} to {{ latest.date | date: "%B %-d, %Y" }}.{% endcapture %}
+{% include stats-block.html title="All of the bottles" note=cat_note bottles=cat_bottles ml=cat_ml days=days approx=true %}
+{% endif %}
+
+<section class="stats-block">
+  <h2>Month by month</h2>
+  <p class="count">The bottles that have pages, by the month I first took a picture of them. If I have had several of the same oil they are all counted in that first month.</p>
+  {%- assign dated = site.oils | where_exp: "o", "o.acquired" | where_exp: "o", "o.ml" | sort: "acquired" -%}
+  {%- assign by_month = dated | group_by_exp: "o", "o.acquired | date: '%Y-%m'" -%}
+  <table class="stats-table">
+    <thead><tr><th>Month</th><th>Bottles</th><th>Olive oil</th><th>Calories</th><th>Fat</th></tr></thead>
+    <tbody>
+      {% for month in by_month %}
+        {%- assign m_bottles = 0 -%}{%- assign m_ml = 0 -%}
+        {%- for oil in month.items -%}
+          {%- assign n = oil.bottles | default: 1 -%}
+          {%- assign m_bottles = m_bottles | plus: n -%}
+          {%- assign m_ml = oil.ml | times: n | plus: m_ml -%}
+        {%- endfor -%}
+        {%- assign m_tbsp = m_ml | divided_by: c.tbsp_ml -%}
+      <tr>
+        <th>{{ month.items.first.acquired | date: "%B %Y" }}</th>
+        <td>{{ m_bottles }}</td>
+        <td>{{ m_ml | divided_by: 1000.0 | round: 2 }} L</td>
+        <td>{% assign v = m_tbsp | times: c.kcal_per_tbsp %}{% include num.html n=v %}</td>
+        <td>{% assign v = m_tbsp | times: c.fat_g_per_tbsp %}{% include num.html n=v %} g</td>
+      </tr>
+      {% endfor %}
+      {%- assign u_bottles = 0 -%}{%- assign u_ml = 0 -%}
+      {%- for oil in site.oils -%}{%- if oil.ml -%}{%- unless oil.acquired -%}
+        {%- assign n = oil.bottles | default: 1 -%}
+        {%- assign u_bottles = u_bottles | plus: n -%}{%- assign u_ml = oil.ml | times: n | plus: u_ml -%}
+      {%- endunless -%}{%- endif -%}{%- endfor -%}
+      {% if u_bottles > 0 %}
+        {%- assign u_tbsp = u_ml | divided_by: c.tbsp_ml -%}
+      <tr>
+        <th>Date unknown</th>
+        <td>{{ u_bottles }}</td>
+        <td>{{ u_ml | divided_by: 1000.0 | round: 2 }} L</td>
+        <td>{% assign v = u_tbsp | times: c.kcal_per_tbsp %}{% include num.html n=v %}</td>
+        <td>{% assign v = u_tbsp | times: c.fat_g_per_tbsp %}{% include num.html n=v %} g</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+<section class="stats-block">
+  <h2>How this is worked out</h2>
+  <ul>
+    <li>One tablespoon is {{ c.tbsp_ml }} ml, {{ c.kcal_per_tbsp }} calories and {{ c.fat_g_per_tbsp }} g of fat. That is what the nutrition panels on these bottles say.</li>
+    <li>A month is 30.44 days, which is a year divided by twelve.</li>
+    <li>The bottle count is the latest one on the <a href="{{ '/shelf/' | relative_url }}">shelf page</a>.</li>
+  </ul>
+</section>

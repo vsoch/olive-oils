@@ -1,0 +1,57 @@
+{%- comment -%}
+  Totals and averages for an amount of oil.
+  Pass: title, note, bottles, ml, days, approx (true to say "about")
+{%- endcomment -%}
+{%- assign c = site.data.stats -%}
+{%- assign tbsp = include.ml | divided_by: c.tbsp_ml -%}
+{%- assign kcal = tbsp | times: c.kcal_per_tbsp -%}
+{%- assign fat_g = tbsp | times: c.fat_g_per_tbsp -%}
+{%- assign days_exact = include.days | times: 1.0 -%}
+{%- assign weeks = include.days | divided_by: 7.0 -%}
+{%- assign months = include.days | divided_by: 30.44 -%}
+<section class="stats-block">
+  <h2>{{ include.title }}</h2>
+  <p class="count">{{ include.note }}</p>
+  <table class="stats-table">
+    <thead>
+      <tr><th></th><th>Total</th><th>A month</th><th>A week</th><th>A day</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Bottles</th>
+        <td>{% if include.approx %}about {% endif %}{{ include.bottles }}</td>
+        <td>{{ include.bottles | divided_by: months | round: 1 }}</td>
+        <td>{{ include.bottles | divided_by: weeks | round: 1 }}</td>
+        <td></td>
+      </tr>
+      <tr>
+        <th>Olive oil</th>
+        <td>{{ include.ml | divided_by: 1000.0 | round: 1 }} L</td>
+        <td>{{ include.ml | divided_by: months | divided_by: 1000.0 | round: 1 }} L</td>
+        <td>{% assign v = include.ml | divided_by: weeks %}{% include num.html n=v %} ml</td>
+        <td>{{ include.ml | divided_by: days_exact | round }} ml</td>
+      </tr>
+      <tr>
+        <th>Tablespoons</th>
+        <td>{% assign v = tbsp %}{% include num.html n=v %}</td>
+        <td>{% assign v = tbsp | divided_by: months %}{% include num.html n=v %}</td>
+        <td>{% assign v = tbsp | divided_by: weeks %}{% include num.html n=v %}</td>
+        <td>{{ tbsp | divided_by: days_exact | round: 1 }}</td>
+      </tr>
+      <tr>
+        <th>Calories</th>
+        <td>{% assign v = kcal %}{% include num.html n=v %}</td>
+        <td>{% assign v = kcal | divided_by: months %}{% include num.html n=v %}</td>
+        <td>{% assign v = kcal | divided_by: weeks %}{% include num.html n=v %}</td>
+        <td>{% assign v = kcal | divided_by: days_exact %}{% include num.html n=v %}</td>
+      </tr>
+      <tr>
+        <th>Fat</th>
+        <td>{{ fat_g | divided_by: 1000.0 | round: 1 }} kg</td>
+        <td>{{ fat_g | divided_by: months | divided_by: 1000.0 | round: 1 }} kg</td>
+        <td>{% assign v = fat_g | divided_by: weeks %}{% include num.html n=v %} g</td>
+        <td>{% assign v = fat_g | divided_by: days_exact %}{% include num.html n=v %} g</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

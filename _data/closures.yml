@@ -1,0 +1,79 @@
+# The kinds of tops, for the Caps and corks page. An oil page picks one with
+# `closure_type`. The order here is the order on the page, and `text` is
+# what the page says about that kind. If a bottle has a top that fits none
+# of these, add a kind here rather than using `other`.
+
+- type: cork-stopper
+  title: "Cork stoppers"
+  text: >-
+    A cork with a head on it, so you can pull it out with your fingers and
+    push it back in. I looked it up and the people who make them call this a
+    bar top or a T-cap, because of the shape. The head can be wood, plastic
+    or metal.
+
+- type: wax-seal
+  title: "Wax over the top"
+  text: >-
+    The top is dipped in wax, and you have to break through it the first
+    time. After that it is whatever was under the wax.
+
+- type: screw-cap
+  title: "Plain screw caps"
+  text: >-
+    A cap, and then an open neck. The metal ones with a ring that breaks the first time
+    you twist are called roll-on pilfer-proof caps.
+
+- type: pourer-insert
+  title: "Screw caps with a pourer underneath"
+  text: >-
+    Take the cap off and there is a plastic piece fixed in the neck that the
+    oil comes through. A company that makes them says a pourer "controls the
+    flow and reduces drips". Some are built so the bottle cannot be filled
+    back up, which they say is for places where somebody might refill a nice
+    bottle with a different oil.
+
+- type: pop-up-pourer
+  title: "Pop-up pourers"
+  text: >-
+    A little spout that comes up when you unscrew the cap, and goes back
+    down when you close it.
+
+- type: flip-top
+  title: "Flip tops and swing tops"
+  text: >-
+    A lid on a hinge, or a stopper on a wire that swings over and clamps
+    down.
+
+- type: squeeze
+  title: "Squeeze bottles"
+  text: >-
+    A soft bottle that you squeeze, like the ones in a restaurant kitchen.
+
+- type: tin-spout
+  title: "Tins"
+  text: >-
+    A tin keeps all of the light out. Most of mine have a small plastic
+    spout that pulls up, under a cap.
+
+- type: can
+  title: "Cans"
+  text: >-
+    A refill can, like a tall can of soda with a pull tab. You open it once
+    and pour it into the bottle you already have.
+
+- type: tap
+  title: "Boxes with a tap"
+  text: >-
+    A bag of oil inside a box, with a tap. You do not open it at all, you
+    just hold something under it.
+
+- type: capsule
+  title: "Seals"
+  text: >-
+    The sleeve of foil or plastic that covers the top of a new bottle. The
+    people who make them call it a capsule. I took many of these pictures before I opened the bottle, so
+    you see the seal and not the top that is underneath.
+
+- type: other
+  title: "And the odd ones"
+  text: ""

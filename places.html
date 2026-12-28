@@ -1,0 +1,31 @@
+---
+title: Places
+permalink: /places/
+banner: il-fustino-santa-barbara/story-cc-12.jpg
+banner_shape: "21.5 / 10"    # width / height; a smaller first number is taller
+banner_focus: "50% 100%"    # the part to keep when it is cropped
+banner_alt: "Me next to my bike, holding up two bags from il Fustino"
+---
+{%- assign places = site.places | sort: "title" -%}
+<section class="intro">
+  <h1>Places</h1>
+  <p>These are the places I have gone to find olive oil: orchards, tasting rooms, little shops and farmer's markets. I get to a lot of them by bike!</p>
+  <p class="count">{% if places.size == 1 %}1 place so far.{% else %}{{ places.size }} places so far.{% endif %}</p>
+</section>
+
+<ul class="cards">
+  {% for place in places %}
+  <li class="card">
+    <a href="{{ place.url | relative_url }}">
+      {% assign first = place.photos | first %}
+      {% if first %}<img src="{{ '/assets/photos/' | append: place.slug | append: '/' | append: first.file | relative_url }}" alt="" loading="lazy" class="landscape">
+      {% else %}<div class="card-blank landscape" aria-hidden="true"></div>{% endif %}
+      <div class="card-text">
+        <p class="eyebrow">{{ place.kind | escape }}</p>
+        <h2>{{ place.title | escape }}</h2>
+        <p class="card-olives">{{ place.city | escape }}{% if place.region %}, {{ place.region | escape }}{% endif %}</p>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

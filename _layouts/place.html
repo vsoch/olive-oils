@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{%- assign photo_dir = '/assets/photos/' | append: page.slug | append: '/' -%}
+<article class="place">
+  <header class="oil-header">
+    <p class="eyebrow">{{ page.kind | escape }}{% if page.city %} · {{ page.city | escape }}{% if page.region %}, {{ page.region | escape }}{% endif %}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="summary">
+      {% if page.visits and page.visits.size > 0 %}{% if page.hosted %}Hosted{% else %}Visited{% endif %} {% for v in page.visits %}{{ v | date: "%B %-d, %Y" }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}
+      {% if page.url_site and page.url_site != "" %}<a href="{{ page.url_site }}">Their website</a>{% endif %}
+    </p>
+  </header>
+
+  {% if page.photos and page.photos.size > 0 %}
+  <div class="photos place-photos">
+    {% for photo in page.photos %}
+    <figure>
+      <a href="{{ photo_dir | append: photo.file | relative_url }}">
+        <img src="{{ photo_dir | append: photo.file | relative_url }}" alt="{{ photo.caption | default: page.title | escape }}" loading="lazy">
+      </a>
+      {% if photo.caption %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+
+    {% include story-links.html posts=page.blog_posts %}
+
+    {% assign has_sources = false %}
+    {% for source in page.sources %}{% if source.url and source.url != "" %}{% assign has_sources = true %}{% endif %}{% endfor %}
+    {% if has_sources %}
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        {% for source in page.sources %}{% if source.url and source.url != "" %}
+        <li><a href="{{ source.url }}">{{ source.title | default: source.url | escape }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  {% assign bought = site.oils | where: "place", page.slug %}
+  {% if bought.size > 0 %}
+  <section class="from-here">
+    <h2>Bought here</h2>
+    <ul class="cards">{% for oil in bought %}{% include card.html oil=oil %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if page.producer and page.producer != "" %}
+  {% assign made = site.oils | where: "producer", page.producer %}
+  {% if made.size > 0 %}
+  <section class="from-here">
+    <h2>Their oils on the shelf</h2>
+    <ul class="cards">{% for oil in made %}{% include card.html oil=oil %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% endif %}
+
+  <nav class="oil-nav" aria-label="More places">
+    <a href="{{ '/places/' | relative_url }}">← All places</a>
+  </nav>
+</article>

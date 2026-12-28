@@ -1,0 +1,22 @@
+---
+title: Learning
+permalink: /learning/
+banner: banners/learning.jpg
+banner_focus: "50% 62%"    # the part to keep when it is cropped
+banner_alt: "An olive tree over a field at sunset"
+---
+{%- assign articles = site.learning | sort: "order" -%}
+<section class="intro">
+  <h1>Learning</h1>
+  <p>The factual stuff. Things I wondered about while staring at a bottle,
+  and then looked up. Where I read it is linked at the bottom of each one.</p>
+</section>
+
+<ul class="learning-list">
+  {% for article in articles %}
+  <li>
+    <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+    {% if article.summary and article.summary != "" %}<p>{{ article.summary | escape }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

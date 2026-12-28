@@ -1,0 +1,15 @@
+# The numbers the stats page rests on.
+
+# The day the collection started: the date of the first olive oil photo.
+started: 2026-02-20
+
+# One tablespoon, as the nutrition labels on the bottles give it.
+tbsp_ml: 15
+kcal_per_tbsp: 120
+fat_g_per_tbsp: 14
+
+# For the bottles that have no page yet, an average size has to be assumed.
+# Once at least `min_bottles_for_average` bottles have pages, the page uses
+# their real average instead of this guess.
+guess_ml_per_bottle: 400
+min_bottles_for_average: 20

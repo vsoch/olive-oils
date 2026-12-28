@@ -1,0 +1,54 @@
+title: "Olive Oil Girl: The Bottles"
+description: "This is a virtual shelf of olive oils, with one page for each kind."
+author: vsoch
+blog_url: https://olive-oil-girl.blogspot.com/
+main_site: "https://vsoch.github.io"
+
+# For a project site at https://<user>.github.io/<repo>/ set baseurl to
+# "/<repo>". For a user site or a custom domain leave it empty.
+baseurl: "/olive-oils"
+url: ""
+
+collections:
+  oils:
+    output: true
+    permalink: /oils/:name/
+  places:
+    output: true
+    permalink: /places/:name/
+  learning:
+    output: true
+    permalink: /learning/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: oils
+    values:
+      layout: oil
+  - scope:
+      path: ""
+      type: places
+    values:
+      layout: place
+  - scope:
+      path: ""
+      type: learning
+    values:
+      layout: learning
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - inbox
+  - originals
+  - scripts
+  - templates
+  - .venv
+  - .work

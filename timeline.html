@@ -1,0 +1,142 @@
+---
+title: Timeline
+permalink: /timeline/
+banner: olive-oil-pantry-livermore/story-pan-03.jpg
+banner_focus: "50% 72%"    # the part to keep when it is cropped
+banner_alt: "Green hills in February"
+---
+{%- comment -%}
+  Month by month, oldest first: what joined the shelf, where I went, how
+  many bottles there were, and my favorite. Everything comes from the oil
+  pages (acquired), the place pages (visits), _data/shelf.yml and
+  _data/favorites.yml, so nothing is edited here.
+{%- endcomment -%}
+{%- assign dated = site.oils | where_exp: "o", "o.acquired" | sort: "acquired" -%}
+{%- assign undated = site.oils | where_exp: "o", "o.acquired == nil" | sort: "title" -%}
+{%- assign by_month = dated | group_by_exp: "o", "o.acquired | date: '%Y-%m'" -%}
+
+{%- comment -%} The months to show: from the start to the latest thing that has a date. {%- endcomment -%}
+{%- assign start = site.data.stats.started | date: "%Y-%m" -%}
+{%- assign last = start -%}
+{%- if dated.size > 0 -%}{%- assign k = dated.last.acquired | date: "%Y-%m" -%}{%- if k > last -%}{%- assign last = k -%}{%- endif -%}{%- endif -%}
+{%- for entry in site.data.shelf -%}{%- assign k = entry.date | date: "%Y-%m" -%}{%- if k > last -%}{%- assign last = k -%}{%- endif -%}{%- endfor -%}
+{%- for m in site.data.favorites.months -%}{%- assign k = m.month | date: "%Y-%m" -%}{%- if k > last -%}{%- assign last = k -%}{%- endif -%}{%- endfor -%}
+{%- assign sy = start | slice: 0, 4 | plus: 0 -%}{%- assign sm = start | slice: 5, 2 | plus: 0 -%}
+{%- assign ly = last | slice: 0, 4 | plus: 0 -%}{%- assign lm = last | slice: 5, 2 | plus: 0 -%}
+{%- assign n_months = ly | minus: sy | times: 12 | plus: lm | minus: sm -%}
+{%- assign keys = "" | split: "" -%}
+{%- for i in (0..n_months) -%}
+  {%- assign t = sm | minus: 1 | plus: i -%}
+  {%- assign y = t | divided_by: 12 | plus: sy -%}
+  {%- assign mo = t | modulo: 12 | plus: 1 -%}
+  {%- if mo < 10 -%}{%- assign mo = mo | prepend: "0" -%}{%- endif -%}
+  {%- assign key = y | append: "-" | append: mo -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+
+{%- assign max = 1 -%}
+{%- for g in by_month -%}{%- if g.items.size > max -%}{%- assign max = g.items.size -%}{%- endif -%}{%- endfor -%}
+
+<section class="intro">
+  <h1>Timeline</h1>
+  <p>How this got out of hand, one month at a time. Each month has the
+  olive oils I tried for the first time, the places I went to find them,
+  how many bottles I had, and which one was my favorite. The date for a
+  bottle is from the first picture I took of it.</p>
+  {% assign olives_page = site.pages | where: "url", "/olives/" | first %}
+  {% if olives_page %}<p class="count">Before any of this there were <a href="{{ olives_page.url | relative_url }}">the olives</a>, in 2012.</p>{% endif %}
+</section>
+
+{% if dated.size > 0 %}
+<figure class="tl-chart" aria-label="New olive oils each month">
+  <figcaption>New olive oils each month</figcaption>
+  <ol>
+    {% for key in keys %}
+      {%- assign g = by_month | where: "name", key | first -%}
+      {%- assign n = 0 -%}{%- if g -%}{%- assign n = g.items.size -%}{%- endif -%}
+      {%- assign pct = n | times: 100.0 | divided_by: max | round: 1 -%}
+      {%- assign label = key | append: "-01" | date: "%B %Y" -%}
+    <li>
+      <a href="#m-{{ key }}" style="--h: {{ pct }}%" title="{{ label }}: {{ n }} new {% if n == 1 %}oil{% else %}oils{% endif %}">
+        <span class="tl-plot"><span class="tl-n">{{ n }}</span><span class="tl-bar"></span></span>
+        <span class="tl-m">{{ key | append: "-01" | date: "%b" }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</figure>
+{% endif %}
+
+{% for key in keys %}
+  {%- assign g = by_month | where: "name", key | first -%}
+  {%- assign month_date = key | append: "-01" -%}
+
+  {%- assign shelf_entry = nil -%}
+  {%- for entry in site.data.shelf -%}{%- assign k = entry.date | date: "%Y-%m" -%}{%- if k == key -%}{%- assign shelf_entry = entry -%}{%- endif -%}{%- endfor -%}
+
+  {%- assign fav = nil -%}
+  {%- for m in site.data.favorites.months -%}{%- assign k = m.month | date: "%Y-%m" -%}{%- if k == key -%}{%- assign fav = m -%}{%- endif -%}{%- endfor -%}
+
+  {%- capture visits -%}
+    {%- for place in site.places -%}{%- for visit in place.visits -%}
+      {%- assign k = visit | date: "%Y-%m" -%}
+      {%- if k == key -%}<li><time datetime="{{ visit | date: '%Y-%m-%d' }}">{{ visit | date: "%b %-d" }}</time> <a href="{{ place.url | relative_url }}">{{ place.title | escape }}</a>{% if place.city and place.city != "" %}<span class="where">, {{ place.city | escape }}</span>{% endif %}</li>{%- endif -%}
+    {%- endfor -%}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign visits = visits | strip -%}
+
+<section class="tl-month" id="m-{{ key }}">
+  <header>
+    <h2>{{ month_date | date: "%B %Y" }}</h2>
+    <p class="tl-facts">
+      {%- if g -%}{{ g.items.size }} new {% if g.items.size == 1 %}oil{% else %}oils{% endif %}{%- else -%}Nothing new that I took a picture of{%- endif -%}
+      {%- if shelf_entry %} · <a href="{{ '/shelf/' | relative_url }}">{% if shelf_entry.approx %}about {% endif %}{{ shelf_entry.count }} bottles</a> by {{ shelf_entry.date | date: "%B %-d" }}{% endif -%}
+    </p>
+  </header>
+
+  {% if fav %}
+  <p class="tl-fav"><span class="eyebrow">Favorite</span>
+    {% for pick in fav.picks %}
+      {%- assign found = nil -%}
+      {%- for oil in site.oils -%}{%- if oil.slug == pick.oil -%}{%- assign found = oil -%}{%- endif -%}{%- endfor -%}
+      {%- if found -%}<a href="{{ found.url | relative_url }}">{{ pick.name | escape }}</a>{%- else -%}{{ pick.name | escape }}{%- endif -%}
+      {%- unless forloop.last %}, {% endunless -%}
+    {% endfor %}
+  </p>
+  {% endif %}
+
+  {% if visits != "" %}
+  <div class="tl-visits"><span class="eyebrow">Went to</span><ul>{{ visits }}</ul></div>
+  {% endif %}
+
+  {% if g %}
+  <ul class="tl-oils">
+    {% for oil in g.items %}
+    <li>
+      <a href="{{ oil.url | relative_url }}">
+        {%- assign cover = oil.photos.front | default: oil.photos.back | default: oil.photos.top -%}{% if cover %}<img src="{{ '/assets/photos/' | append: oil.slug | append: '/' | append: cover | relative_url }}" alt="" loading="lazy">{% else %}<div class="card-blank" aria-hidden="true"></div>{% endif %}
+        <time datetime="{{ oil.acquired | date: '%Y-%m-%d' }}">{% if oil.acquired_about %}{{ oil.acquired_about | escape }}{% else %}{{ oil.acquired | date: "%b %-d" }}{% endif %}</time>
+        <span class="tl-title">{{ oil.title | escape }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if undated.size > 0 %}
+<section class="tl-month">
+  <header><h2>Date unknown</h2></header>
+  <ul class="tl-oils">
+    {% for oil in undated %}
+    <li>
+      <a href="{{ oil.url | relative_url }}">
+        {%- assign cover = oil.photos.front | default: oil.photos.back | default: oil.photos.top -%}{% if cover %}<img src="{{ '/assets/photos/' | append: oil.slug | append: '/' | append: cover | relative_url }}" alt="" loading="lazy">{% else %}<div class="card-blank" aria-hidden="true"></div>{% endif %}
+        <span class="tl-title">{{ oil.title | escape }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

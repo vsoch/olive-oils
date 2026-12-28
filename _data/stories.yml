@@ -1,0 +1,114 @@
+# Which pages hold each of my old blog posts. Pages use it to link to the rest
+# of a post (_includes/story-links.html). kind: oil, place, learning or page.
+
+- title: "🫒 Graza, single origin Picual from Jaen Spain"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/graza-single-origin-picual-from-jaen.html"
+  date: 2026-04-11
+  hosts:
+    - {kind: oil, name: graza-drizzle}
+
+- title: "Sigona's Market Olive Oil"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/sigonas-market-olive-oil.html"
+  date: 2026-04-11
+  hosts:
+    - {kind: place, name: sigonas-palo-alto}
+
+- title: "Old Town Oil in Chicago"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/old-town-oil-in-chicago.html"
+  date: 2026-04-12
+  hosts:
+    - {kind: place, name: old-town-oil-chicago}
+
+- title: "🧈 Sciabica's California Olive Oil: Mission + Arbequina (Buttery & Sweet)"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/sciabicas-california-olive-oil-mission.html"
+  date: 2026-04-16
+  hosts:
+    - {kind: oil, name: sciabica-mission-arbequina-buttery-sweet}
+
+- title: "🍍 Aivalos Natural Extra Virgin Olive Oil, Cold Pressed from Türkiye"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/aivalos-natural-extra-virgin-olive-oil.html"
+  date: 2026-04-19
+  hosts:
+    - {kind: oil, name: aivalos}
+
+- title: "Atlas and Desert Miracle Moroccan Olive Oils"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/atlas-and-desert-miracle-moroccan-olive.html"
+  date: 2026-04-23
+  hosts:
+    - {kind: oil, name: atlas-organic}
+    - {kind: oil, name: desert-miracle}
+    - {kind: page, name: olives}
+
+- title: "🇪🇸 García de la Cruz from Toledo Spain"
+  url: "https://olive-oil-girl.blogspot.com/2026/04/garcia-de-la-cruz-from-toledo-spain.html"
+  date: 2026-04-26
+  hosts:
+    - {kind: oil, name: garcia-de-la-cruz-robust-balanced}
+
+- title: "La Tourangelle Regenerative - Koroneiki Olives"
+  url: "https://olive-oil-girl.blogspot.com/2026/05/la-tourangelle-regenerative-koroneiki.html"
+  date: 2026-05-03
+  hosts:
+    - {kind: oil, name: la-tourangelle-regenerative}
+
+- title: "🍃 The Olive Oil Pantry and La Olivina"
+  url: "https://olive-oil-girl.blogspot.com/2026/05/olive-oil-pantry-and-la-olivina.html"
+  date: 2026-05-07
+  hosts:
+    - {kind: place, name: olive-oil-pantry-livermore}
+    - {kind: place, name: olivina-livermore}
+    - {kind: oil, name: olivina-arbequina-2025}
+
+- title: "🥕 La Olivina at the Farmer's Market"
+  url: "https://olive-oil-girl.blogspot.com/2026/05/la-olivina-at-farmers-market.html"
+  date: 2026-05-09
+  hosts:
+    - {kind: place, name: pleasanton-farmers-market}
+
+- title: "🇬🇷 True Olive Connection, Kosterina (Greece), and Moresh (Morocco)"
+  url: "https://olive-oil-girl.blogspot.com/2026/05/true-olive-connection-kosterina-greece.html"
+  date: 2026-05-15
+  hosts:
+    - {kind: place, name: true-olive-connection-santa-cruz}
+    - {kind: oil, name: kosterina-original-2024}
+    - {kind: oil, name: terra-delyssa-organic}
+    - {kind: oil, name: moresh}
+
+- title: "Sciabica's Tasting Room and California Gold"
+  url: "https://olive-oil-girl.blogspot.com/2026/05/sciabicas-tasting-room-and.html"
+  date: 2026-05-24
+  hosts:
+    - {kind: place, name: sciabicas-modesto}
+    - {kind: oil, name: california-gold-country-blend}
+
+- title: "🇫🇷 Oliviers & Co. from Mane, France"
+  url: "https://olive-oil-girl.blogspot.com/2026/05/oliviers-co-from-mane-france.html"
+  date: 2026-05-30
+  hosts:
+    - {kind: oil, name: oliviers-co-la-classique}
+    - {kind: oil, name: graza-sizzle}
+    - {kind: learning, name: anti-inflammatory-pathways}
+
+- title: "🚴‍♀️ Nash's, La Tourangelle, and Bariani in Marin"
+  url: "https://olive-oil-girl.blogspot.com/2026/06/nashs-la-tourangelle-and-bariani-in.html"
+  date: 2026-06-27
+  hosts:
+    - {kind: place, name: nashs-farmers-market}
+    - {kind: oil, name: castillo-de-canena-arbequina-oak-smoked}
+    - {kind: oil, name: castillo-de-canena-arbequina-amontillado}
+    - {kind: oil, name: garcia-de-la-cruz-mild-smooth}
+    - {kind: oil, name: la-tourangelle-smooth-fruity}
+    - {kind: oil, name: bariani}
+    - {kind: oil, name: olivie-plus-30x}
+
+- title: "🐬 California Coast Gold"
+  url: "https://olive-oil-girl.blogspot.com/2026/08/california-coast-gold.html"
+  date: 2026-08-23
+  hosts:
+    - {kind: place, name: baker-and-olive-san-diego}
+    - {kind: place, name: olive-oil-emporium-san-diego}
+    - {kind: place, name: il-fustino-santa-barbara}
+    - {kind: place, name: 43-ranch-san-ardo}
+    - {kind: oil, name: rancho-olivos-arbequina}
+    - {kind: oil, name: sindyanna-extra-peaceful}
+    - {kind: oil, name: castillo-de-canena-first-day-of-harvest-arbequina-2025}

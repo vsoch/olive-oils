@@ -1,0 +1,84 @@
+---
+title: Bottles
+---
+{%- assign oils = site.oils | sort: "title" -%}
+{%- assign countries = site.oils | map: "country" | compact | uniq | sort -%}
+{%- comment -%} A blend such as "Spain, Chile and Portugal" can be picked in the filter, but it is three countries and not one more. {%- endcomment -%}
+{%- assign all_countries = countries | join: "|" | prepend: "|" | replace: "||", ""  | replace: " and ", "|" | replace: ", ", "|" | split: "|" | uniq -%}
+{%- assign producers = site.oils | map: "producer" | compact | uniq | sort_natural -%}
+{%- assign all_cultivars = "" -%}
+{%- for oil in site.oils -%}
+  {%- for c in oil.cultivars -%}
+    {%- assign all_cultivars = all_cultivars | append: c | append: "|" -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign cultivars = all_cultivars | split: "|" | uniq | sort -%}
+
+
+{%- assign fav_months = site.data.favorites.months | sort: "month" -%}
+{%- assign fav_month = fav_months | last -%}
+{%- assign fav = fav_month.picks | first -%}
+{% for oil in site.oils %}{% if oil.slug == fav.oil %}
+<section class="favorite">
+  <a class="favorite-photo" href="{{ oil.url | relative_url }}">
+    {% if oil.photos.front %}
+    <img src="{{ '/assets/photos/' | append: oil.slug | append: '/' | append: oil.photos.front | relative_url }}" alt="">
+    {% else %}
+    <div class="photo-wanted"><span>Photo still to come</span></div>
+    {% endif %}
+  </a>
+  <div class="favorite-text">
+    <p class="eyebrow">My current favorite · {{ fav_month.month | date: "%B %Y" }}</p>
+    <h2><a href="{{ oil.url | relative_url }}">{{ oil.title | escape }}</a></h2>
+    <p>{{ oil.summary | escape }}</p>
+    <p class="favorite-more"><a href="{{ '/favorites/' | relative_url }}">All of my favorites, month by month</a></p>
+  </div>
+</section>
+{% endif %}{% endfor %}
+
+<section class="intro">
+  <h1>The bottles</h1>
+  <p>This is a virtual shelf of olive oils, with one page for each kind.
+  Each page has my pictures of the bottle, who made it, what
+  olives are in it, and anything fun I could find out along the way.</p>
+  <p class="count">
+    {% if oils.size == 0 %}Nothing here yet. The first ones are coming!
+    {% elsif oils.size == 1 %}One olive oil so far.
+    {% else %}{{ oils.size }} olive oils so far, from {{ all_countries.size }} {% if all_countries.size == 1 %}country{% else %}countries{% endif %}.
+    {% endif %}
+  </p>
+</section>
+
+{% if oils.size > 0 %}
+<form class="filters" id="filters">
+  <label>Country
+    <select name="country">
+      <option value="">All</option>
+      {% for c in countries %}<option>{{ c | escape }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Producer or shop
+    <select name="producer">
+      <option value="">All</option>
+      {% assign kinds = "producer|brand|shop" | split: "|" %}{% assign names = "Producers|Brands|Shops" | split: "|" %}
+      {% for k in kinds %}
+      <optgroup label="{{ names[forloop.index0] }}">
+        {% for p in producers %}{% if p != "" %}{% assign one = site.oils | where: "producer", p | first %}{% assign kind = one.producer_kind | default: "producer" %}{% if kind == k %}<option value="{{ p | escape }}">{{ p | split: " (" | first | escape }}</option>{% endif %}{% endif %}{% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Olive
+    <select name="cultivar">
+      <option value="">All</option>
+      {% for c in cultivars %}<option>{{ c | escape }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="filter-count" id="filter-count" aria-live="polite"></p>
+</form>
+
+<ul class="cards" id="cards">
+  {% for oil in oils %}{% include card.html oil=oil %}{% endfor %}
+</ul>
+<script src="{{ '/assets/js/filter.js' | relative_url }}" defer></script>
+{% endif %}

@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{%- assign photo_dir = '/assets/photos/' | append: page.slug | append: '/' -%}
+<article class="oil">
+  <header class="oil-header">
+    <p class="eyebrow">
+      {%- if page.region and page.region != "" %}{{ page.region | escape }}{% if page.country and page.country != "" %}, {% endif %}{% endif -%}
+      {{- page.country | escape -}}
+    </p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary and page.summary != "" %}<p class="summary">{{ page.summary | escape }}</p>{% endif %}
+  </header>
+
+  <div class="photos">
+    {% if page.photos.front %}
+    <figure>
+      <a href="{{ photo_dir | append: page.photos.front | relative_url }}">
+        <img src="{{ photo_dir | append: page.photos.front | relative_url }}" alt="Front of the {{ page.title | escape }} bottle" loading="lazy">
+      </a>
+      <figcaption>Front</figcaption>
+    </figure>
+    {% else %}
+    <div class="photo-wanted"><span>Front photo still to come</span></div>
+    {% endif %}
+
+    {% if page.photos.back %}
+    <figure>
+      <a href="{{ photo_dir | append: page.photos.back | relative_url }}">
+        <img src="{{ photo_dir | append: page.photos.back | relative_url }}" alt="Back label of the {{ page.title | escape }} bottle" loading="lazy">
+      </a>
+      <figcaption>{{ page.back_caption | default: "Back" | escape }}</figcaption>
+    </figure>
+    {% elsif page.no_back != true %}
+    <div class="photo-wanted"><span>Back label photo still to come</span></div>
+    {% endif %}
+
+    {% if page.photos.top %}
+    <figure>
+      <a href="{{ photo_dir | append: page.photos.top | relative_url }}">
+        <img src="{{ photo_dir | append: page.photos.top | relative_url }}" alt="The top of the {{ page.title | escape }} bottle" loading="lazy">
+      </a>
+      <figcaption>The top{% if page.closure and page.closure != "" %}: {{ page.closure | escape }}{% endif %}</figcaption>
+    </figure>
+    {% endif %}
+
+    {% for extra in page.photos.extra %}
+    <figure>
+      <a href="{{ photo_dir | append: extra.file | relative_url }}">
+        <img src="{{ photo_dir | append: extra.file | relative_url }}" alt="{{ extra.caption | default: page.title | escape }}" loading="lazy">
+      </a>
+      {% if extra.caption %}<figcaption>{{ extra.caption | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+
+  <div class="oil-body">
+    <dl class="facts">
+      {% if page.producer and page.producer != "" %}
+      <dt>{% case page.producer_kind %}{% when "shop" %}Shop{% when "brand" %}Brand{% else %}Producer{% endcase %}</dt>
+      {%- assign theirs = site.oils | where: "producer", page.producer %}
+      <dd><a href="{{ '/' | relative_url }}?producer={{ page.producer | url_encode }}#filters">{{ page.producer | escape }}</a><br>
+        <span class="producer-more">{% if theirs.size > 1 %}{{ theirs.size }} oils{% else %}1 oil{% endif %}{% if page.producer_url and page.producer_url != "" %} · <a href="{{ page.producer_url }}">their website</a>{% endif %}{% if page.producer_kind == "shop" %}<br>They sell it, but somebody else makes it.{% elsif page.producer_kind == "brand" %}<br>It is their label, but they are not the farm.{% endif %}</span></dd>
+      {% endif %}
+      {% if page.country and page.country != "" %}
+      <dt>From</dt>
+      <dd>{% if page.region and page.region != "" %}{{ page.region | escape }}{% if page.country and page.country != "" %}, {% endif %}{% endif %}{{ page.country | escape }}</dd>
+      {% endif %}
+      {% if page.cultivars and page.cultivars.size > 0 %}
+      <dt>Olives</dt>
+      <dd>{{ page.cultivars | join: ", " | escape }}</dd>
+      {% endif %}
+      {% if page.harvest and page.harvest != "" %}<dt>Harvest</dt><dd>{{ page.harvest | escape }}</dd>{% endif %}
+      {% if page.best_by and page.best_by != "" %}<dt>Best by</dt><dd>{{ page.best_by | escape }}</dd>{% endif %}
+      {% if page.size and page.size != "" %}<dt>Size</dt><dd>{{ page.size | escape }}</dd>{% endif %}
+      {% if page.certifications and page.certifications.size > 0 %}
+      <dt>Seals</dt>
+      <dd>{{ page.certifications | join: ", " | escape }}</dd>
+      {% endif %}
+      {% if page.closure and page.closure != "" %}<dt>The top</dt><dd><a href="{{ '/learning/caps-and-corks/' | relative_url }}">{{ page.closure | escape }}</a></dd>{% endif %}
+      {% if page.bottles and page.bottles > 1 %}<dt>Bottles so far</dt><dd>{{ page.bottles }}</dd>{% endif %}
+      {% if page.acquired %}<dt>Joined the shelf</dt><dd>{% if page.acquired_about %}{{ page.acquired_about | escape }}{% else %}{{ page.acquired | date: "%B %-d, %Y" }}{% endif %}</dd>{% endif %}
+      {% assign place = nil %}
+      {% for p in site.places %}{% if p.slug == page.place %}{% assign place = p %}{% endif %}{% endfor %}
+      {% if place %}<dt>Came from</dt><dd><a href="{{ place.url | relative_url }}">{{ place.title | escape }}</a></dd>
+      {% elsif page.acquired_from and page.acquired_from != "" %}<dt>Came from</dt><dd>{{ page.acquired_from | escape }}</dd>{% endif %}
+      {% if page.price and page.price != "" %}<dt>Price</dt><dd>{{ page.price | escape }}</dd>{% endif %}
+    </dl>
+
+    <div class="prose">
+      {{ content }}
+
+      {% assign my_notes = page.my_notes | strip %}
+      {% if my_notes != "" %}
+      <aside class="my-notes">
+        <h2>{% if page.my_notes_about == "taste" %}How did it taste?{% else %}What I think{% endif %}</h2>
+        {%- assign home = '/' | relative_url | prepend: 'href="' -%}{{ page.my_notes | markdownify | replace: 'href="/', home }}
+      </aside>
+      {% endif %}
+
+      {% include story-links.html posts=page.blog_posts %}
+
+      {% assign has_sources = false %}
+      {% for source in page.sources %}{% if source.url %}{% assign has_sources = true %}{% endif %}{% endfor %}
+      {% if has_sources %}
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>
+          {% for source in page.sources %}{% if source.url %}
+          <li><a href="{{ source.url }}">{{ source.title | default: source.url | escape }}</a></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+
+  <nav class="oil-nav" aria-label="More bottles">
+    <a href="{{ '/' | relative_url }}">← All bottles</a>
+  </nav>
+</article>

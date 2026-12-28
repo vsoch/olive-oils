@@ -1,0 +1,23 @@
+{%- comment -%}
+  One favorite. Pass: pick (name, oil, note). Shows the bottle's picture and
+  links to its page when the oil has one; otherwise just the name.
+{%- endcomment -%}
+{%- assign pick = include.pick -%}
+{%- assign found = nil -%}
+{%- if pick.oil and pick.oil != "" -%}
+  {%- for oil in site.oils -%}{%- if oil.slug == pick.oil -%}{%- assign found = oil -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+<li class="pick">
+  {% if found %}
+  <a class="pick-photo" href="{{ found.url | relative_url }}">
+    {%- assign cover = found.photos.front | default: found.photos.back | default: found.photos.top -%}{% if cover %}<img src="{{ '/assets/photos/' | append: found.slug | append: '/' | append: cover | relative_url }}" alt="" loading="lazy">{% else %}<div class="card-blank" aria-hidden="true"></div>{% endif %}
+  </a>
+  {% else %}
+  <div class="pick-photo"><div class="card-blank" aria-hidden="true"></div></div>
+  {% endif %}
+  <div class="pick-text">
+    {% if include.award %}<p class="eyebrow">{{ include.award | escape }}</p>{% endif %}
+    <h3>{% if found %}<a href="{{ found.url | relative_url }}">{{ pick.name | escape }}</a>{% else %}{{ pick.name | escape }}{% endif %}</h3>
+    {% if pick.note and pick.note != "" %}<p class="pick-note">{{ pick.note | escape }}</p>{% endif %}
+  </div>
+</li>

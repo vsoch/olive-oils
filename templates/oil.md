@@ -38,6 +38,17 @@ photos:
   top: top.jpg         # optional: the cap, cork or spout, close up
   extra: []            # e.g. [{file: neck.jpg, caption: "The neck tag"}]
 
+# Optional: medals on the bottle. See "Awards" in README.md.
+# awards:
+#   - {competition: la, award: "Gold", year: "2026", photo: name-of-oil-la.jpg}
+
+# Optional: the bottles you have the dates for, and the goodbyes. See
+# "Farewells" in README.md.
+# mine:
+#   - {name: "Lot 123", harvest: "2025", best_by: "October 2027", best_by_date: 2027-10-31, farewell: 2026-12-28}
+# farewell_photos:
+#   - {file: farewell-dates.jpg, caption: "The dates"}
+
 # Shots still wanted. Missing front or back photos are noticed without
 # listing them here; use this for a photo that exists but is not good
 # enough, e.g. ["back: harvest date is under glare"].

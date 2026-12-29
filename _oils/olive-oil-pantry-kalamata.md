@@ -5,7 +5,7 @@ summary: "The shop's own bottle, packed by hand from a steel tank in downtown Li
 producer: "The Olive Oil Pantry"
 producer_kind: shop
 producer_url: "https://www.ourolivepantry.com/"
-country: ""
+country: "Greece"
 region: ""
 cultivars: []
 
@@ -50,6 +50,8 @@ sources:
     url: "https://www.ourolivepantry.com/about-us"
   - title: "The Olive Oil Pantry #2, Livermore"
     url: "https://www.ourolivepantry.com/"
+  - title: "The Olive Oil Pantry: Greek Kalamata Olive Oil"
+    url: "https://www.ourolivepantry.com/product-page/greek-kalamata-olive-oil"
   - title: "Kalamata olive on Wikipedia"
     url: "https://en.wikipedia.org/wiki/Kalamata_olive"
 ---
@@ -78,7 +80,8 @@ Kalamata is a city in Greece, and it is also the name of the olive. I looked
 it up: a Kalamata is "a large, dark purple olive with a smooth, meaty
 texture", and it is mostly eaten as a table olive. In Europe the name can
 only be used for olives and oil from the area around the city. This bottle
-does not say where its olives grew.
+does not say where its olives grew, but the shop's website sells a "Greek
+Kalamata Olive Oil", and says "This oil is from Greece".
 
 ## The bottle
 

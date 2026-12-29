@@ -18,8 +18,8 @@ sources:
     url: "https://punchmagazine.com/all-about-evoo/"
 ---
 
-This picture is from September 19, 2026, which is my birthday. I have
-two bottles from there, a
+This picture is from September 19, 2026, which is my birthday. I went in the
+evening, and the store is on a really pretty street. I have two bottles from there, a
 [Coratina and an Arbosana]({{ '/oils/deloliva-birthday/' | relative_url }}). The EVOO I got on my birthday tasted
 like red and green apples.
 

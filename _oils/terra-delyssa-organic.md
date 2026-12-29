@@ -15,6 +15,10 @@ ml: 750
 bottles: 1
 certifications: [USDA Organic, Non-GMO Project Verified]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: unnamed, award: "Gold award winner", year: "", photo: terra-delyssa-organic-gold.jpg}
+
 closure_type: "screw-cap"
 closure: "A dark screw cap. I did not get a picture of what is under it"
 

@@ -1,0 +1,70 @@
+---
+title: Map
+permalink: /map/
+---
+{%- assign oils = site.oils | sort: "title" -%}
+{%- assign countries = site.oils | map: "country" | compact | uniq | sort -%}
+{%- assign m = site.data.map -%}
+<link rel="stylesheet" href="{{ '/assets/leaflet/leaflet.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/leaflet/MarkerCluster.css' | relative_url }}">
+
+<section class="intro">
+  <h1>The map</h1>
+  <p>All of my olive oils on a map! You can see where each one comes from, or
+  where I bought it, for the ones I went and got in person. Click a circle to
+  see the bottles there, and then a bottle to go to its page. The shops and
+  orchards I have written about are links too.</p>
+</section>
+
+<fieldset class="map-pick" id="map-pick">
+  <legend>Show me</legend>
+  <label><input type="radio" name="view" value="from" checked>Where they come from</label>
+  <label><input type="radio" name="view" value="bought">Where I bought them</label>
+</fieldset>
+
+{% include filters.html search=true %}
+
+<div id="map" role="region" aria-label="Map of the olive oils"></div>
+<ul class="map-key">
+  <li><span class="map-dot"></span>A town or a shop</li>
+  <li><span class="map-dot wide"></span>Somewhere in this area, it is all I know</li>
+  <li data-view="bought" hidden><span class="map-dot visited"></span>A place I went, with no bottles listed from there</li>
+  <li><span class="map-dot cluster"></span>Several places close together, click to zoom in</li>
+</ul>
+<noscript><p>The map needs JavaScript, but all of the bottles are below.</p></noscript>
+
+<ul class="cards" id="cards">
+  {% for oil in oils %}{% include card.html oil=oil %}{% endfor %}
+</ul>
+
+{%- assign lost = 0 -%}{%- for oil in oils -%}{%- unless m.from[oil.slug] -%}{%- assign lost = lost | plus: 1 -%}{%- endunless -%}{%- endfor %}
+{% if lost > 0 %}
+<section class="off-map prose" data-view="from">
+  <h2>Not on the map</h2>
+  <p>I do not know where these come from:
+  {% assign first = true %}{% for oil in oils %}{% unless m.from[oil.slug] %}{% unless first %}, {% endunless %}{% assign first = false %}<a href="{{ oil.url | relative_url }}">{{ oil.title | escape }}</a>{% endunless %}{% endfor %}.</p>
+</section>
+{% endif %}
+<section class="off-map prose" data-view="bought" hidden>
+  <h2>Not on the map</h2>
+  <p>The rest came in the mail, were gifts, or I do not remember where I got
+  them.</p>
+</section>
+
+<script type="application/json" id="map-data">
+{"spots": {
+{%- for pair in m.spots -%}
+  {%- assign place = site.places | where: "slug", pair[0] | first -%}
+  {{ pair[0] | jsonify }}: {"lat": {{ pair[1].lat }}, "lng": {{ pair[1].lng }}, "wide": {{ pair[1].wide | default: false }}, "name": {{ pair[1].name | jsonify }}{% if place %}, "place": {{ place.title | jsonify }}, "url": {{ place.url | relative_url | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}, "oils": {
+{%- for oil in oils -%}
+  {%- assign bought = m.bought[oil.slug] -%}
+  {%- if bought == nil and oil.place and oil.place != "" -%}{%- assign bought = oil.place | split: "|" -%}{%- endif -%}
+  {{ oil.slug | jsonify }}: {"from": {{ m.from[oil.slug] | jsonify | replace: "null", "[]" }}, "bought": {{ bought | jsonify | replace: "null", "[]" }}, "text": {{ oil.title | append: " " | append: oil.producer | append: " " | append: oil.region | append: " " | append: oil.country | append: " " | append: oil.acquired_from | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}}
+</script>
+<script src="{{ '/assets/leaflet/leaflet.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/leaflet/leaflet.markercluster.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/map.js' | relative_url }}" defer></script>

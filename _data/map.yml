@@ -1,0 +1,233 @@
+# The map. `spots` are the points, `from` says where each oil comes from and
+# `bought` where I bought it in person. `wide: true` is a point in the middle
+# of somewhere big, when a county, a region or a country is all I know.
+#
+# A new oil needs a line under `from`. If its page has a `place:`, the map
+# already knows where it was bought, as long as that place has a spot with
+# the same name. `bought` is for shops with no page, or for more than one place.
+
+spots:
+  san-ardo: {name: "San Ardo, California", lat: 36.025, lng: -120.908}
+  alghero: {name: "Alghero, Sardinia", lat: 40.559, lng: 8.315}
+  vila-flor: {name: "Vila Flor, Portugal", lat: 41.307, lng: -7.152}
+  ayvalik: {name: "Ayvalık, Türkiye", lat: 39.318, lng: 26.692}
+  nablus: {name: "Nablus, Palestine", lat: 32.228, lng: 35.235}
+  zamora: {name: "Zamora, California", lat: 38.797, lng: -121.882}
+  oakdale: {name: "Oakdale, California", lat: 37.767, lng: -120.847}
+  lodi: {name: "Lodi, California", lat: 38.134, lng: -121.274}
+  villanueva-de-la-reina: {name: "Villanueva de la Reina, Jaén", lat: 38.005, lng: -3.915}
+  canena: {name: "Canena, Jaén", lat: 38.048, lng: -3.482}
+  castelvetrano: {name: "Castelvetrano, Sicily", lat: 37.683, lng: 12.796}
+  kolymvari: {name: "Kolymvari, Crete", lat: 35.543, lng: 23.781}
+  bitritto: {name: "Bitritto, Puglia", lat: 41.043, lng: 16.827}
+  el-borouj: {name: "El Borouj, Morocco", lat: 32.505, lng: -7.193}
+  lucinasco: {name: "Lucinasco, Liguria", lat: 43.968, lng: 7.964}
+  chiaramonte-gulfi: {name: "Chiaramonte Gulfi, Sicily", lat: 37.031, lng: 14.701}
+  madridejos: {name: "Madridejos, Toledo", lat: 39.470, lng: -3.532}
+  sebastopol: {name: "Sebastopol, California", lat: 38.402, lng: -122.824}
+  andria: {name: "Andria, Puglia", lat: 41.228, lng: 16.295}
+  la-rinconada: {name: "La Rinconada, Seville", lat: 37.487, lng: -5.981}
+  milas: {name: "Milas, Türkiye", lat: 37.316, lng: 27.780}
+  brentwood: {name: "Brentwood, California", lat: 37.932, lng: -121.696}
+  soledad: {name: "Soledad, California", lat: 36.427, lng: -121.327}
+  marrakesh: {name: "Marrakesh, Morocco", lat: 31.626, lng: -7.989}
+  corning: {name: "Corning, California", lat: 39.928, lng: -122.179}
+  castellar: {name: "Castellar, Jaén", lat: 38.252, lng: -3.131}
+  tabernas: {name: "Tabernas, Almería", lat: 37.050, lng: -2.391}
+  badalucco: {name: "Badalucco, Liguria", lat: 43.916, lng: 7.847}
+  canosa: {name: "Canosa di Puglia", lat: 41.220, lng: 16.067}
+  estremoz: {name: "Estremoz, Alentejo", lat: 38.843, lng: -7.587}
+  modesto: {name: "Modesto, California", lat: 37.639, lng: -120.997}
+  sparta: {name: "Sparta, Greece", lat: 37.081, lng: 22.425}
+  vetralla: {name: "Vetralla, Lazio", lat: 42.321, lng: 12.057}
+  la-vera: {name: "La Vera, Extremadura", lat: 40.128, lng: -5.659, wide: true}
+  san-joaquin-valley: {name: "San Joaquin Valley, California", lat: 36.700, lng: -119.900, wide: true}
+  yolo: {name: "Yolo County, California", lat: 38.718, lng: -121.906, wide: true}
+  stanislaus: {name: "Stanislaus County, California", lat: 37.550, lng: -121.050, wide: true}
+  san-joaquin-county: {name: "San Joaquin County, California", lat: 37.937, lng: -121.277, wide: true}
+  madera: {name: "Madera County, California", lat: 37.172, lng: -119.774, wide: true}
+  livermore-valley: {name: "Livermore Valley, California", lat: 37.682, lng: -121.768, wide: true}
+  santa-ynez-valley: {name: "Santa Ynez Valley, California", lat: 34.616, lng: -120.093, wide: true}
+  capay-valley: {name: "Capay Valley, California", lat: 38.737, lng: -122.146, wide: true}
+  northern-california: {name: "Northern California", lat: 39.500, lng: -121.900, wide: true}
+  california: {name: "Somewhere in California", lat: 37.250, lng: -119.500, wide: true}
+  united-states: {name: "Somewhere in the United States", lat: 39.800, lng: -98.600, wide: true}
+  granada: {name: "Granada, Spain", lat: 37.173, lng: -3.600, wide: true}
+  jaen: {name: "Jaén, Spain", lat: 37.773, lng: -3.788, wide: true}
+  toledo: {name: "Toledo, Spain", lat: 39.856, lng: -4.024, wide: true}
+  andalusia: {name: "Andalusia, Spain", lat: 37.400, lng: -4.700, wide: true}
+  spain: {name: "Somewhere in Spain", lat: 40.200, lng: -3.300, wide: true}
+  portugal: {name: "Somewhere in Portugal", lat: 39.600, lng: -8.100, wide: true}
+  italy: {name: "Somewhere in Italy", lat: 42.800, lng: 12.600, wide: true}
+  greece: {name: "Somewhere in Greece", lat: 39.200, lng: 22.000, wide: true}
+  southern-greece: {name: "Southern Greece", lat: 36.950, lng: 22.150, wide: true}
+  peloponnese: {name: "Peloponnese, Greece", lat: 37.500, lng: 22.300, wide: true}
+  crete: {name: "Crete, Greece", lat: 35.250, lng: 24.900, wide: true}
+  salento: {name: "Salento, Puglia", lat: 40.250, lng: 18.100, wide: true}
+  galilee: {name: "Galilee", lat: 32.850, lng: 35.350, wide: true}
+  morocco: {name: "Somewhere in Morocco", lat: 32.000, lng: -6.500, wide: true}
+  tunisia: {name: "Somewhere in Tunisia", lat: 35.300, lng: 9.700, wide: true}
+  chile: {name: "Somewhere in Chile", lat: -34.500, lng: -71.200, wide: true}
+  peru: {name: "Somewhere in Peru", lat: -12.500, lng: -75.500, wide: true}
+  # shops and markets; the ones with a page in _places/ have the same name as it
+  43-ranch-san-ardo: {name: "San Ardo, California", lat: 36.025, lng: -120.908}
+  baker-and-olive-san-diego: {name: "San Diego, California", lat: 32.716, lng: -117.164}
+  deloliva-burlingame: {name: "Burlingame, California", lat: 37.578, lng: -122.347}
+  eataly-toronto: {name: "Toronto", lat: 43.669, lng: -79.389}
+  il-fustino-santa-barbara: {name: "Santa Barbara, California", lat: 34.422, lng: -119.703}
+  mccauley-brentwood: {name: "Brentwood, California", lat: 37.932, lng: -121.696}
+  nashs-farmers-market: {name: "San Rafael, California", lat: 37.998, lng: -122.531}
+  old-town-oil-chicago: {name: "Chicago", lat: 41.910, lng: -87.634}
+  olive-oil-emporium-san-diego: {name: "San Diego, California", lat: 32.722, lng: -117.170}
+  olive-oil-pantry-livermore: {name: "Livermore, California", lat: 37.682, lng: -121.768}
+  pleasanton-farmers-market: {name: "Pleasanton, California", lat: 37.662, lng: -121.875}
+  sciabicas-modesto: {name: "Modesto, California", lat: 37.639, lng: -120.997}
+  sigonas-palo-alto: {name: "Stanford Shopping Center, Palo Alto", lat: 37.443, lng: -122.171}
+  stonehouse-ferry-building: {name: "Ferry Building, San Francisco", lat: 37.796, lng: -122.393}
+  true-olive-connection-santa-cruz: {name: "Aptos, California", lat: 36.994, lng: -121.890}
+  eataly-chicago: {name: "Chicago", lat: 41.892, lng: -87.626}
+  nugget-novato: {name: "Ignacio, in Novato, California", lat: 38.106, lng: -122.568}
+  woodlands-kentfield: {name: "Kentfield, California", lat: 37.951, lng: -122.550}
+  oakdale-feed: {name: "Oakdale Feed and Seed, Oakdale", lat: 37.767, lng: -120.847}
+  santa-nella: {name: "A shop in Santa Nella", lat: 37.102, lng: -121.013}
+  los-olivos: {name: "A small shop in Los Olivos", lat: 34.668, lng: -120.115}
+  olivina-livermore: {name: "Livermore, California", lat: 37.650, lng: -121.785}
+  olive-market: {name: "Pleasanton, California", lat: 37.701, lng: -121.884}
+  livermore-olive-oil-tasting: {name: "Livermore, California", lat: 37.684, lng: -121.764}
+  world-market: {name: "World Market, Santa Clarita, California", lat: 34.413, lng: -118.556}
+  sprouts: {name: "Sprouts, in the East Bay or in Marin", lat: 37.930, lng: -122.350, wide: true}
+
+from:
+  43-ranch-helens-blend: [san-ardo]
+  43-ranch-olio-nuovo: [san-ardo]
+  43-ranch-picual: [san-ardo]
+  accademia-olearia-gran-riserva-fruttato-verde: [alghero]
+  acushla-limited: [vila-flor]
+  aivalos: [ayvalik]
+  alard-palestinian: [nablus]
+  arcangeli-grocery-arbequina: [california]
+  atlas-organic: [morocco]
+  baker-and-olive-arbequina: [united-states]
+  bariani: [zamora]
+  big-picture-foods-koroneiki: [greece]
+  california-gold-country-blend: [oakdale]
+  california-olive-ranch-arbequina-premium-reserve: [california]
+  california-olive-ranch-chefs-bottle: [california]
+  california-olive-ranch-global-blend: [spain, chile, portugal]
+  calivirgin-premium: [lodi]
+  casa-del-agua-temprano-coupage: [villanueva-de-la-reina]
+  castillo-de-canena-arbequina-amontillado: [canena]
+  castillo-de-canena-arbequina-oak-smoked: [canena]
+  castillo-de-canena-family-reserve-arbequina: [canena]
+  castillo-de-canena-first-day-of-harvest-arbequina-2025: [canena]
+  castillo-de-canena-first-early-royal: [canena]
+  centonze-case-di-latomie-dop-valle-del-belice: [castelvetrano]
+  centonze-case-di-latomie: [castelvetrano]
+  cobram-estate-california-mild: [california]
+  cobram-estate-california-robust: [california]
+  cobram-estate-california-select: [california]
+  costa-doro-naturale-organic: [italy, spain, tunisia]
+  crete-gold-kolymvari: [kolymvari]
+  de-carlo-il-classico: [bitritto]
+  de-carlo-torre-di-mossa: [bitritto]
+  deloliva-birthday: [peru, san-joaquin-valley]
+  desert-miracle: [el-borouj]
+  dinoabbo-taggiasca: [lucinasco]
+  entelia-novello: [kolymvari]
+  enzo-organic-bold: [san-joaquin-valley]
+  exttra-smoked-arbequina: [spain]
+  finca-la-barca-smoked-arbequina-2025: [la-vera]
+  frantoi-cutrera-primo-bio: [chiaramonte-gulfi]
+  frantoi-cutrera-primo-dop-monti-iblei: [chiaramonte-gulfi]
+  frantoia-fattoria: [italy]
+  fresh-press-greek: [peloponnese]
+  fresh-press-italian: [salento]
+  fresh-press-spanish: [andalusia]
+  garcia-de-la-cruz-mild-smooth: [madridejos]
+  garcia-de-la-cruz-robust-balanced: [madridejos]
+  gold-ridge-minerva: [sebastopol]
+  graza-drizzle: [granada, jaen, toledo]
+  graza-sizzle: [spain]
+  guglielmi-peranzana: [andria]
+  guglielmi-puglia: [andria]
+  hacienda-guzman-arbequina-reserva-familiar: [la-rinconada]
+  heraclea-early-harvest: [milas]
+  il-fustino-arbequina: [yolo]
+  il-fustino-ascolano: [stanislaus]
+  il-fustino-mission: [san-joaquin-county]
+  il-fustino-spanish-varietals: [madera]
+  kosterina-original-2024: [southern-greece]
+  la-tourangelle-bold-bright: [andalusia]
+  la-tourangelle-bright-peppery: [andalusia]
+  la-tourangelle-california-rich-robust: [california]
+  la-tourangelle-regenerative: [peloponnese]
+  la-tourangelle-smooth-fruity: [spain]
+  madhava-organic: [tunisia]
+  mccauley-four: [brentwood]
+  mission-soledad: [soledad]
+  moresh: [marrakesh]
+  muraglia-fruttato-intenso-coratina: [andria]
+  nashs-manzanillo: [corning]
+  nashs-mission: [corning]
+  nashs-sevillano: [corning]
+  nobleza-del-sur-centenarium-premium-2025: [jaen]
+  nobleza-del-sur-organic-day: [castellar]
+  o-organic: [california]
+  olivie-plus-30x: [morocco]
+  old-town-oil-sampler: [spain]
+  olive-oil-pantry-kalamata: [greece]
+  oliviers-co-la-classique: [andalusia]
+  olivina-arbequina-2025: [livermore-valley]
+  olivina-frantoio: [livermore-valley]
+  olivina-lucca: [livermore-valley]
+  olivina-mission: [livermore-valley]
+  olivina-special-blend: [livermore-valley]
+  oro-bailen-arbequina: [villanueva-de-la-reina]
+  oro-del-desierto-1-10: [tabernas]
+  oro-del-desierto-coupage: [tabernas]
+  oro-del-desierto-picual: [tabernas]
+  rancho-olivos-arbequina: [santa-ynez-valley]
+  roi-mosto: [badalucco]
+  sabino-leone-affumicato: [canosa]
+  saloio-santa-maria-triunfo-tins: [estremoz]
+  san-giuliano-coastal-harvest: [alghero]
+  san-giuliano-premium-organic: [alghero]
+  sciabica-fruity-smooth: [modesto]
+  sciabica-hillside-7: [modesto]
+  sciabica-marsala: [modesto]
+  sciabica-mission-arbequina-buttery-sweet: [modesto]
+  sciabica-olio-nuovo-ascolano: [modesto]
+  sciabica-olio-nuovo-manzanillo: [modesto]
+  sciabica-robust-peppery: [modesto]
+  sciabica-sevillano-olio-nuovo: [modesto]
+  seka-hills-arbequina: [capay-valley]
+  sigonas-arbequina-california: [california]
+  sigonas-cobrancosa-reserve: [portugal]
+  sigonas-fresh-press-samples: [peru, spain, portugal]
+  sigonas-galega-reserve: [portugal]
+  sigonas-galega: [portugal]
+  sigonas-koroneiki: [portugal]
+  simpli-greek: [sparta]
+  sindyanna-extra-peaceful: [galilee]
+  sindyanna-extra-unified: [galilee]
+  sonoma-gourmet-california: [california]
+  stonehouse-arbequina: [northern-california]
+  stonehouse-house-blend: [northern-california]
+  tamia-biologico: [vetralla]
+  terra-delyssa-organic: [tunisia]
+  the-california-olive-arbequina: [california]
+  the-california-olive-italian-blend: [california]
+  true-olive-connection-koroneiki: [crete]
+  true-olive-connection-olio-nuovo: [california]
+
+bought:
+  california-gold-country-blend: [oakdale-feed]
+  de-carlo-il-classico: [eataly-toronto, eataly-chicago]
+  enzo-organic-bold: [santa-nella]
+  frantoia-fattoria: [world-market]
+  fresh-press-greek: [sprouts]
+  fresh-press-italian: [sprouts]
+  fresh-press-spanish: [sprouts]
+  mission-soledad: [santa-nella]
+  rancho-olivos-arbequina: [los-olivos]
+  saloio-santa-maria-triunfo-tins: [world-market]

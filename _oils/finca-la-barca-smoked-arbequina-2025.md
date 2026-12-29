@@ -31,6 +31,35 @@ photos:
   extra:
     - file: open.jpg
       caption: "Opened, with the wooden top of the cork showing. The sherry cask Castillo de Canena is on the right"
+    - file: kept-back.jpg
+      caption: "The one I am keeping"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Batch 062"
+    harvest: "2025-2026"
+    from_date: 2025-10-01
+    best_by: "November 30, 2027"
+    best_by_date: 2027-11-30
+    note: "The less oily of the two with this date"
+  - name: "No. 03385, batch 062"
+    harvest: "2025-2026"
+    from_date: 2025-10-01
+    best_by: "November 30, 2027"
+    best_by_date: 2027-11-30
+    farewell: 2026-12-28
+  - name: "No. 05464, batch 064"
+    harvest: "2025-2026"
+    from_date: 2025-10-01
+    best_by: "February 29, 2028"
+    best_by_date: 2028-02-29
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The two I said goodbye to, numbers 03385 and 05464"
+  - file: farewell-back.jpg
+    caption: "The same two from the back"
 
 reshoot: []
 
@@ -73,11 +102,12 @@ very dark glass, the neck is wrapped in black, and there is a blob of red
 sealing wax on top. The label looks typewritten, with little boxes for the
 variety, the harvest and the quantity, in Spanish and English.
 
-And then the best part: every bottle is numbered in red. Mine is
-**03349 of 19,986**.
+And then the best part: every bottle is numbered in red. The one in the
+first picture is **03349 of 19,986**.
 
 ## Fun facts
 
+- One of mine is best before February 29, 2028. A leap day!
 - The label never says "extra virgin". It says *Aceite de Oliva Ahumado*,
   smoked olive oil, and that is all.
 - *Encina* is holm oak, the evergreen oak you see all over the Spanish

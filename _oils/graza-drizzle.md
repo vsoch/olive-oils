@@ -45,6 +45,22 @@ photos:
     - file: set.jpg
       caption: "The Cornicabra bottle on the right, with four others"
 
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "The Picual one"
+    harvest: "October 2024"
+    made: "October 16, 2025"
+    from_date: 2024-10-01
+    best_by: "October 16, 2027"
+    best_by_date: 2027-10-16
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The Picual bottle, the one I said goodbye to"
+  - file: farewell-back.jpg
+    caption: "And its back, with the dates"
+
 reshoot: []
 
 # Your comments go under the next line, indented two spaces.

@@ -71,6 +71,11 @@ I liked them all (and would like to try more green colored oils) and I did not f
 
 <p class="story-origin">I first wrote this on my blog, <a href="https://olive-oil-girl.blogspot.com/2026/04/old-town-oil-in-chicago.html">Olive Oil Girl</a>, on April 12, 2026.</p>
 
+## How I got there
+
+I was in Chicago for a conference, and I could not check into my hotel yet. So
+I walked to Old Town in the cold to kill a few hours.
+
 ## A little history
 
 I wrote in my post that two brothers started the store. I went back to

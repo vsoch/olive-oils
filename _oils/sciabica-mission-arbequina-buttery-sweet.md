@@ -46,6 +46,20 @@ photos:
     - file: mini.jpg
       caption: "And a little one in November, with tape around the cap"
 
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "A big one, P1356"
+    best_by: "November 2027"
+    best_by_date: 2027-11-30
+    farewell: 2026-12-28
+  - name: "The birthday one, P1466"
+    best_by: "December 2027"
+    best_by_date: 2027-12-31
+farewell_photos:
+  - file: farewell-back.jpg
+    caption: "The one I said goodbye to"
+
 reshoot: []
 
 # Your comments go under the next line, indented two spaces.

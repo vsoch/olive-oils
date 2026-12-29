@@ -9,7 +9,7 @@ region: "Canena, Jaén, Andalusia"
 cultivars: [Arbequina]
 
 harvest: ""
-best_by: "04/05/2027"
+best_by: "04/10/2026 on the one I kept"
 size: "250 ml"
 ml: 250
 bottles: 10
@@ -37,6 +37,45 @@ photos:
       caption: "The bottles I finished on my trip to Marin. This one is second from the left"
     - file: pair.jpg
       caption: "Two of these and two of the blue smoked one, in July"
+    - file: kept-back.jpg
+      caption: "The one I am keeping, from 2026"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot AF1473"
+    best_by: "April 10, 2026"
+    best_by_date: 2026-04-10
+  - name: "Lot AF1473"
+    best_by: "April 10, 2026"
+    best_by_date: 2026-04-10
+    farewell: 2026-12-28
+  - name: "Lot AG1295"
+    best_by: "April 5, 2027"
+    best_by_date: 2027-04-05
+    farewell: 2026-12-28
+  - name: "Lot AG1684"
+    best_by: "June 5, 2027"
+    best_by_date: 2027-06-05
+    farewell: 2026-12-28
+  - name: "Lot AH0472"
+    best_by: "October 24, 2027"
+    best_by_date: 2027-10-24
+    farewell: 2026-12-28
+  - name: "Lot AH0472"
+    best_by: "October 24, 2027"
+    best_by_date: 2027-10-24
+    farewell: 2026-12-28
+  - name: "Lot AH0472"
+    best_by: "October 24, 2027"
+    best_by_date: 2027-10-24
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-six.jpg
+    caption: "The six I said goodbye to"
+  - file: farewell-dates.jpg
+    wide: true
+    caption: "Their dates"
 
 reshoot: []
 
@@ -84,7 +123,7 @@ an old barrel.
 
 I do not know how long the oil stays in the cask. Neither source says, and
 the label only says "olive oil finished in sherry casks by Lustau". There is
-no harvest date either, just lot AG1295 and best before 04/05/2027.
+no harvest date either, just a lot number and a best before date.
 
 ## The bottle
 

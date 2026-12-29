@@ -1,0 +1,38 @@
+{%- comment -%} The country, producer and olive filters. Uses: countries. Pass search=true for a text box too. {%- endcomment -%}
+{%- assign producers = site.oils | map: "producer" | compact | uniq | sort_natural -%}
+{%- assign all_cultivars = "" -%}
+{%- for oil in site.oils -%}
+  {%- for c in oil.cultivars -%}
+    {%- assign all_cultivars = all_cultivars | append: c | append: "|" -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign cultivars = all_cultivars | split: "|" | uniq | sort -%}
+<form class="filters" id="filters">
+  {% if include.search %}<label>Find
+    <input type="search" name="q" placeholder="A name, a town, an olive…" autocomplete="off">
+  </label>{% endif %}
+  <label>Country
+    <select name="country">
+      <option value="">All</option>
+      {% for c in countries %}<option>{{ c | escape }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Producer or shop
+    <select name="producer">
+      <option value="">All</option>
+      {% assign kinds = "producer|brand|shop" | split: "|" %}{% assign names = "Producers|Brands|Shops" | split: "|" %}
+      {% for k in kinds %}
+      <optgroup label="{{ names[forloop.index0] }}">
+        {% for p in producers %}{% if p != "" %}{% assign one = site.oils | where: "producer", p | first %}{% assign kind = one.producer_kind | default: "producer" %}{% if kind == k %}<option value="{{ p | escape }}">{{ p | split: " (" | first | escape }}</option>{% endif %}{% endif %}{% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Olive
+    <select name="cultivar">
+      <option value="">All</option>
+      {% for c in cultivars %}<option>{{ c | escape }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="filter-count" id="filter-count" aria-live="polite"></p>
+</form>

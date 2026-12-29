@@ -15,6 +15,12 @@ ml: 400
 bottles: 2
 certifications: []
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: la, award: "Best of Show", year: "", photo: 43-ranch-picual-la-show.jpg, note: "On my second tin"}
+  - {competition: la, award: "Best of Class", year: "", photo: 43-ranch-picual-la-class.jpg, note: "On my first tin"}
+  - {competition: athena, award: "Double Gold", year: "2026", photo: 43-ranch-picual-athena.jpg}
+
 closure_type: "tin-spout"
 closure: "A tin with a black plastic cap. The spout pulls up"
 

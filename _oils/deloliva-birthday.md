@@ -5,7 +5,7 @@ summary: "Two bottles from Del'Oliva in Burlingame, from my birthday. One is Cor
 producer: "Del'Oliva"
 producer_kind: shop
 producer_url: "https://deloliva.com/"
-country: ""
+country: "Peru and United States"
 region: ""
 cultivars: [Coratina, Arbosana]
 
@@ -41,6 +41,8 @@ my_notes: |
   The EVOO I got on my birthday actually tasted like red and green apples.
 
 sources:
+  - title: "Del'Oliva: olive oils (the Coratina and the Arbosana)"
+    url: "https://deloliva.com/shop/olive-oils"
   - title: "Del'Oliva: about us"
     url: "https://deloliva.com/about/"
   - title: "Punch Magazine: All About EVOO"
@@ -71,6 +73,12 @@ Coratina is from Puglia, in Italy. Arbosana is Spanish, and I have a
 Sciabica's. The labels do not say where these two were grown. There is a line
 that says "Supplied by", and then nothing after it!
 
+The shop's website does say. The Coratina is from Peru, crushed in April 2026,
+and it is a robust one with 606.8 ppm of polyphenols. The Arbosana is organic,
+from the San Joaquin Valley in California. It is a mild one, with 277 ppm. The
+page now has a crush date of November 2026 for it. I got mine in September, so
+mine has to be from an earlier harvest, and the numbers could be different.
+
 ## The bottle
 
 Two matching bottles, tall, slim and very dark. "Del'Oliva" is printed on the
@@ -83,7 +91,9 @@ has a small red tab for pulling it open.
 
 ## Fun facts
 
+- I said that mine tasted like red and green apples. The shop's page for the
+  Arbosana says it has "a delicate green apple finish"!
 - The magazine puts it this way: "Most grocery store-bought olive oil
   brands don't give you the press date, but Del'Oliva does."
-- I have a picture of the shop's sign from the same afternoon, maroon with
+- I have a picture of the shop's sign from the same evening, maroon with
   cream letters and an olive sprig.

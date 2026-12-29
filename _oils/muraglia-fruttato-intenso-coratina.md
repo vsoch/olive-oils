@@ -97,5 +97,4 @@ whoever drew the fish. I could not find out.
 - The stripes are theirs too. In my picture of the shelf at Eataly in Toronto,
   striped ceramic bottles sit right next to the striped tins.
 - The tin joined the shelf on September 14, 2026, with three other small
-  Italian oils. The fish bottle was a gift from a friend, and I do
-  not know where he got it. It is in my pictures from December 27.
+  Italian oils. The fish bottle is in my pictures from December 27.

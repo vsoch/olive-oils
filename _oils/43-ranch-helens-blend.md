@@ -15,6 +15,11 @@ ml: 400
 bottles: 1
 certifications: []
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: la, award: "Gold", year: "2026", photo: 43-ranch-helens-blend-la.jpg}
+  - {competition: athena, award: "Double Gold", year: "2026", photo: 43-ranch-helens-blend-athena.jpg}
+
 closure_type: "tin-spout"
 closure: "A tin with a black plastic cap, like the Picual"
 
@@ -93,8 +98,8 @@ in Helen's Blend, but they do not say so.
 
 Under the photograph is the ranch mark, a 43 with a bar over it inside a
 hexagon, on a purple block. Purple is Helen's Blend and red is the Picual.
-Mine has two medal stickers. One says Gold, from a competition in Los
-Angeles, and the black one says Athena Double Gold 2026.
+Mine has two medal stickers. One says Gold, from the 2026 competition
+in Los Angeles, and the black one says Athena Double Gold 2026.
 
 ## Fun facts
 

@@ -15,6 +15,11 @@ ml: 500
 bottles: 1
 certifications: [COOC, CCOF Organic]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: nyiooc, award: "World's Best Olive Oils award winner", year: "2025", photo: gold-ridge-minerva-nyiooc.jpg}
+  - {competition: cooc, award: "Gold", year: "2025", photo: gold-ridge-minerva-cooc.jpg}
+
 closure_type: capsule
 closure: "A matte black capsule over the top. My picture does not show what is under it"
 

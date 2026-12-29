@@ -9,7 +9,7 @@ region: ""
 cultivars: [Arbequina, Picual]
 
 harvest: ""
-best_by: ""
+best_by: "09 Sep 2027 on the one I kept"
 size: "750 ml"
 ml: 750
 bottles: 3
@@ -37,6 +37,28 @@ photos:
       caption: "In July, between a tiny Marsala and a San Giuliano"
     - file: trio.jpg
       caption: "In August, next to the Finca La Barca and the Castillo de Canena"
+    - file: kept-dates.jpg
+      caption: "The bottom of the one I am keeping, with the date"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot 0682602"
+    best_by: "September 9, 2027"
+    best_by_date: 2027-09-09
+  - name: "Lot 1072602"
+    best_by: "October 17, 2027"
+    best_by_date: 2027-10-17
+    farewell: 2026-12-28
+  - name: "Lot 1462602"
+    best_by: "November 26, 2027"
+    best_by_date: 2027-11-26
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The two I said goodbye to"
+  - file: farewell-dates.jpg
+    caption: "Their dates, on the bottom"
 
 reshoot: ["front: cropped from a group picture", "top: with the cap open, to show the spout"]
 
@@ -84,6 +106,9 @@ same two olives as the Bright & Peppery tin, with the amounts the other way
 around.
 
 They do not say where in Spain, and there is no harvest date on the front.
+
+I finally realized that the dates are on the bottom! It has a "best if used
+by" date, and it says Product of Spain.
 
 ## The bottle
 

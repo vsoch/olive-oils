@@ -1,0 +1,49 @@
+---
+title: Farewells
+permalink: /farewells/
+---
+{%- assign days = "" | split: "" -%}{%- assign total = 0 -%}
+{%- for oil in site.oils -%}{%- for b in oil.mine -%}{%- if b.farewell -%}
+  {%- assign total = total | plus: 1 -%}
+  {%- assign d = b.farewell | date: "%Y-%m-%d" -%}
+  {%- unless days contains d -%}{%- assign days = days | push: d -%}{%- endunless -%}
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign days = days | sort | reverse -%}
+{%- assign oils = site.oils | where_exp: "o", "o.mine" | sort: "title" -%}
+<section class="intro">
+  <h1>Farewells</h1>
+  <p>I cannot keep every bottle, so I am starting to say goodbye to some of
+  them, mostly the duplicates. I take a picture of the dates first. Each one
+  still has its page. The ones I have not opened yet, or am still using, are
+  not counted here.</p>
+  <p class="count">{{ total }} {% if total == 1 %}bottle{% else %}bottles{% endif %} so far.</p>
+</section>
+
+{% for day in days %}
+<section class="bye-day">
+  <h2>{{ day | date: "%B %-d, %Y" }}</h2>
+  <ul class="cards">
+  {% for oil in oils %}
+    {%- assign n = 0 -%}{%- assign dates = "" | split: "" -%}
+    {%- for b in oil.mine -%}{%- if b.farewell -%}{%- assign d = b.farewell | date: "%Y-%m-%d" -%}{%- if d == day -%}
+      {%- assign n = n | plus: 1 -%}
+      {%- if b.best_by and b.best_by != "" -%}{%- unless dates contains b.best_by -%}{%- assign dates = dates | push: b.best_by -%}{%- endunless -%}{%- endif -%}
+    {%- endif -%}{%- endif -%}{%- endfor -%}
+    {%- if n > 0 %}
+    {%- assign cover = oil.farewell_photos | first %}
+    <li class="card">
+      <a href="{{ oil.url | relative_url }}#mine">
+        <img src="{{ '/assets/photos/' | append: oil.slug | append: '/' | append: cover.file | relative_url }}" alt="" loading="lazy">
+        <div class="card-text">
+          <p class="eyebrow">{{ n }} {% if n == 1 %}bottle{% else %}bottles{% endif %}</p>
+          <h2>{{ oil.title | escape }}</h2>
+          <p class="card-olives">Best by {{ dates | join: "; " | escape }}</p>
+          {% if oil.farewell_note %}<p class="card-olives">{{ oil.farewell_note | escape }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+    {%- endif -%}
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}

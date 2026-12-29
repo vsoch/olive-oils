@@ -15,6 +15,10 @@ ml: 500
 bottles: 1
 certifications: [USDA Organic, EU Organic, Kosher, Carbon Neutral]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: la, award: "Gold", year: "", photo: desert-miracle-la.jpg, note: "The year is not on it"}
+
 closure_type: "pourer-insert"
 closure: "A black screw cap. Inside the neck is the same pourer with a white ball as the Atlas"
 
@@ -91,12 +95,13 @@ DESERT.
 
 On the neck there is the gold Atlas A, and under it a little yellow and
 green sticker for a gold medal from the Los Angeles International Extra
-Virgin Olive Oil Competition. I could not read a year on it.
+Virgin Olive Oil Competition. There is no year on it.
 
 ## Fun facts
 
 - I looked up the medal. The article says Atlas lists a gold at Los Angeles
-  in 2009 and a bronze in 2016. I do not know which year my sticker is for.
+  in 2009 and a bronze in 2016. My sticker is a gold, so it might be the one
+  from 2009.
 - The back label has a "Certified Carbon Neutral Company" mark, which the
   Atlas bottle next to it does not have.
 - It first shows up on April 23, 2026, in a set of pictures with the Atlas.

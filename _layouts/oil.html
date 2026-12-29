@@ -64,7 +64,8 @@ layout: default
       {% endif %}
       {% if page.country and page.country != "" %}
       <dt>From</dt>
-      <dd>{% if page.region and page.region != "" %}{{ page.region | escape }}{% if page.country and page.country != "" %}, {% endif %}{% endif %}{{ page.country | escape }}</dd>
+      <dd>{% if page.region and page.region != "" %}{{ page.region | escape }}{% if page.country and page.country != "" %}, {% endif %}{% endif %}{{ page.country | escape }}
+        {%- assign origin = site.data.map.from[page.slug] | first %}{% if origin %}<br><span class="producer-more"><a href="{{ '/map/' | relative_url }}?view=from&amp;spot={{ origin }}">On the map</a></span>{% endif %}</dd>
       {% endif %}
       {% if page.cultivars and page.cultivars.size > 0 %}
       <dt>Olives</dt>
@@ -80,10 +81,16 @@ layout: default
       {% if page.closure and page.closure != "" %}<dt>The top</dt><dd><a href="{{ '/learning/caps-and-corks/' | relative_url }}">{{ page.closure | escape }}</a></dd>{% endif %}
       {% if page.bottles and page.bottles > 1 %}<dt>Bottles so far</dt><dd>{{ page.bottles }}</dd>{% endif %}
       {% if page.acquired %}<dt>Joined the shelf</dt><dd>{% if page.acquired_about %}{{ page.acquired_about | escape }}{% else %}{{ page.acquired | date: "%B %-d, %Y" }}{% endif %}</dd>{% endif %}
-      {% assign place = nil %}
-      {% for p in site.places %}{% if p.slug == page.place %}{% assign place = p %}{% endif %}{% endfor %}
-      {% if place %}<dt>Came from</dt><dd><a href="{{ place.url | relative_url }}">{{ place.title | escape }}</a></dd>
-      {% elsif page.acquired_from and page.acquired_from != "" %}<dt>Came from</dt><dd>{{ page.acquired_from | escape }}</dd>{% endif %}
+      {%- comment -%} The shops: from the map when it lists any, and `place` when not. {%- endcomment -%}
+      {% assign shops = site.data.map.bought[page.slug] %}
+      {% if shops == nil and page.place and page.place != "" %}{% assign shops = page.place | split: "|" %}{% endif %}
+      {% assign named = "" | split: "" %}
+      {% for id in shops %}{% assign p = site.places | where: "slug", id | first %}{% if p %}{% assign named = named | push: p %}{% endif %}{% endfor %}
+      {% if named.size > 0 or page.acquired_from and page.acquired_from != "" %}
+      <dt>Came from</dt>
+      <dd>{% if named.size > 0 %}{% for p in named %}<a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% else %}{{ page.acquired_from | escape }}{% endif %}
+        {%- assign shop = shops | first %}{% if shop and site.data.map.spots[shop] %}<br><span class="producer-more"><a href="{{ '/map/' | relative_url }}?view=bought&amp;spot={{ shop }}">On the map</a></span>{% endif %}</dd>
+      {% endif %}
       {% if page.price and page.price != "" %}<dt>Price</dt><dd>{{ page.price | escape }}</dd>{% endif %}
     </dl>
 
@@ -114,6 +121,25 @@ layout: default
       {% endif %}
     </div>
   </div>
+
+  {% if page.awards %}
+  <section class="oil-awards" id="awards">
+    <h2>Awards on the bottle</h2>
+    <ul class="badges">
+      {% for a in page.awards %}{% assign c = site.data.awards.competitions | where: "id", a.competition | first %}
+      <li>
+        <a href="{{ '/awards/' | relative_url }}#{{ a.competition }}">
+          <img src="{{ '/assets/photos/awards/' | append: a.photo | relative_url }}" alt="" loading="lazy">
+          <strong>{{ a.award | escape }}{% if a.year != "" %}, {{ a.year }}{% endif %}</strong>
+          <span>{{ c.name | escape }}{% if a.note %}. {{ a.note | escape }}{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.mine %}{% include bottle-dates.html %}{% endif %}
 
   <nav class="oil-nav" aria-label="More bottles">
     <a href="{{ '/' | relative_url }}">← All bottles</a>

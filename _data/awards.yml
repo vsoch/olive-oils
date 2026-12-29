@@ -1,0 +1,89 @@
+# The competitions, in the order the Awards page shows them. The awards are in
+# `awards:` on each oil's page, and `competition` there is the `id` here.
+competitions:
+  - id: la
+    name: "Los Angeles International"
+    about: "This is a competition at Fairplex, where the Los Angeles County Fair is. They started judging olive oil in 2000, and at first it was only for oils from the United States. The best of each class go on to compete for Best of Show."
+    source: "https://blogs.fairplex.com/2022/03/18/los-angeles-international-extra-virgin-olive-oil-competition/"
+  - id: flos-olei
+    name: "Flos Olei"
+    about: "This one is a guide and not a competition. It is an Italian book of olive oils from all over the world, with a score out of 100. The 100 is special. It is for a producer that has been excellent for years, and not for one oil."
+    source: "https://olivonews.it/en/flos-olei-2027-best-extra-virgin-oils-19-awards-in-Italy/"
+  - id: athena
+    name: "Athena"
+    about: "The Athena International Olive Oil Competition is in Greece, and it moves to a different olive oil region each year. A Double Gold needs at least 95 points out of 100, and a Silver at least 75."
+    source: "https://www.athenaoliveoil.gr/en/awards"
+  - id: biol
+    name: "BIOL"
+    about: "An Italian prize that is only for organic olive oil. It started in Andria, in Puglia, in 1996. The oils are tasted, and they also go to a laboratory."
+    source: "https://premiobiol.it/?sesslng=eng"
+  - id: olive-japan
+    name: "Olive Japan"
+    about: "Run by the Olive Oil Sommelier Association of Japan. I did not know that you could be an olive oil sommelier!"
+    source: "https://www.oliveoil.or.jp/en/category/news"
+  - id: london
+    name: "London IOOC"
+    about: "The London International Olive Oil Competitions. All three of my Fresh Press tins have one, and the Italian is the one with the gold."
+    source: "https://liooc2025.globaloliveoilstars.com/london-international-olive-oil-competition-winners-2024/"
+  - id: nyiooc
+    name: "NYIOOC World Olive Oil Competition"
+    about: "The New York one. The publisher of Olive Oil Times started it in 2013. It is a big one, with 1,267 oils from 28 countries in 2022."
+    source: "https://en.wikipedia.org/wiki/New_York_International_Olive_Oil_Competition"
+  - id: cooc
+    name: "COOC"
+    about: "The California Olive Oil Council. It is only for California oils, and one of the producers who enters says an oil has to be certified extra virgin first."
+    source: "https://www.grumpygoatsfarm.com/awards-certifications"
+  - id: mario-solinas
+    name: "Mario Solinas"
+    about: "The prize of the International Olive Council, in Madrid. It is named after a professor who worked on how to taste olive oil."
+    source: "https://internationaloliveoil.org/mario-solinas-quality-award/?lang=en_US"
+  - id: great-taste
+    name: "Great Taste Awards"
+    about: "From London, it says on the label."
+  - id: feinschmecker
+    name: "Der Feinschmecker"
+    about: "The label calls it World Best Olive Oils, Germany."
+  - id: leone-doro
+    name: "Leone d'Oro"
+    about: "The golden lion! This one is from Milan."
+  - id: oil-china
+    name: "Oil China"
+    about: "From Shanghai."
+  - id: sial
+    name: "SIAL Canada"
+    about: "The label only says that it was selected."
+  - id: clean-label
+    name: "Clean Label Project"
+    about: "Nobody tastes anything for this one. They test for contaminants, and the award goes to the products that do best."
+    source: "https://cleanlabelproject.org/purity-award/"
+  - id: unnamed
+    name: "They do not say which one"
+    about: "These have a gold award on the label, but not who gave it to them."
+
+# The label says it has won, but not what
+words:
+  - {oil: cobram-estate-california-select, says: "One of the world's most awarded olive oil companies"}
+  - {oil: california-olive-ranch-arbequina-premium-reserve, says: "a consistent award winner"}
+  - {oil: desert-miracle, says: "Winner of so many international competitions"}
+  - {oil: san-giuliano-coastal-harvest, says: "300 International Food Awards"}
+  - {oil: sigonas-galega-reserve, says: "many of which are gold medal winners"}
+  - {oil: heraclea-early-harvest, says: "Our award-winning, fair trade olive oil"}
+  - {oil: oro-del-desierto-coupage, says: "Award-winning, limited, early harvested"}
+  - {oil: sciabica-olio-nuovo-manzanillo, says: "Artisan crafted · Award winning · Extra virgin"}
+
+# The seals, which are not awards. `match` is how they are written in
+# `certifications:` on the pages.
+seals:
+  - {name: "Organic", about: "Any of the organic ones: USDA, the European Union leaf, CCOF, QAI, and labels that only say it.", match: ["Organic", "USDA Organic", "EU Organic", "CCOF Organic", "Organic (CCOF)", "QAI Certified Organic"]}
+  - {name: "Non-GMO", about: "Most of these are the Non-GMO Project butterfly.", match: ["Non-GMO Project Verified", "Non-GMO"]}
+  - {name: "Kosher", about: "", match: ["Kosher", "OU Kosher", "Kosher (KSA)"]}
+  - {name: "PDO, DOP and IGP", about: "The oil has to come from that place, and be made by its rules.", match: ["PDO", "DOP", "PDO Kolymvari", "DOP Valle del Belice", "DOP Terra di Bari-Bitonto", "DOP Monti Iblei", "IGP Olio di Puglia"]}
+  - {name: "Tested in California", about: "The Olive Oil Commission of California, the California Olive Oil Council (COOC) and the Applied Sensory Panel.", match: ["Olive Oil Commission of California", "California Olive Oil Council", "COOC", "Certified Extra Virgin (Applied Sensory Panel)"]}
+  - {name: "Extra Virgin Alliance", about: "", match: ["Extra Virgin Alliance"]}
+  - {name: "Whole30, Keto and Paleo", about: "", match: ["Whole30 Approved", "Keto", "Paleo"]}
+  - {name: "Fair trade", about: "", match: ["Fair Trade", "Fair Trade Certified"]}
+  - {name: "Regenerative", about: "It is about taking care of the soil.", match: ["Regenerative Organic Certified", "Regenerative Organic Certified (Bronze)", "Certified Regenified"]}
+  - {name: "CA Grown", about: "The one that looks like a license plate.", match: ["CA Grown"]}
+  - {name: "Halal", about: "", match: ["Halal"]}
+  - {name: "Carbon neutral", about: "", match: ["Carbon Neutral"]}
+  - {name: "Slow Food Presidio", about: "For a traditional food that could disappear.", match: ["Slow Food Presidio"]}

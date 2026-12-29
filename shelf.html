@@ -11,13 +11,14 @@ permalink: /shelf/
 </section>
 
 <p class="count">Want to know how many liters and calories that is? I did too. It is on the <a href="{{ '/stats/' | relative_url }}">stats page</a>.</p>
+<p class="count">The ones that have moved on are on the <a href="{{ '/farewells/' | relative_url }}">Farewells page</a>.</p>
 
 {% assign entries = site.data.shelf | reverse %}
 {% for entry in entries %}
 <section class="shelf-entry">
   <header>
     <h2>{{ entry.date | date: "%B %-d, %Y" }}</h2>
-    <p class="shelf-count">{% if entry.approx %}About {% endif %}{{ entry.count }} bottles{% if entry.range %} <span>(somewhere from {{ entry.range }})</span>{% endif %}</p>
+    {% if entry.count %}<p class="shelf-count">{% if entry.approx %}About {% endif %}{{ entry.count }} bottles{% if entry.range %} <span>(somewhere from {{ entry.range }})</span>{% endif %}</p>{% else %}<p class="shelf-count">Still organizing</p>{% endif %}
     {% if entry.note %}<p class="count">{{ entry.note | escape }}</p>{% endif %}
   </header>
   {% if entry.photos and entry.photos.size > 0 %}

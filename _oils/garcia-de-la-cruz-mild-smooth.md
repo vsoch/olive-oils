@@ -19,8 +19,8 @@ closure_type: "screw-cap"
 closure: "A pale metal screw cap. When it is new there is a white capsule over it"
 
 acquired: 2026-06-23
-acquired_from: "A store in Marin, on a trip"
-place: ""
+acquired_from: "Woodlands Market in Kentfield"
+place: "woodlands-kentfield"
 price: ""
 blog_posts:
   - title: "Nash's, La Tourangelle, and Bariani in Marin"
@@ -35,6 +35,21 @@ photos:
       caption: "New, with the white capsule and its little olive"
     - file: set.jpg
       caption: "A month later, on the left, with four others"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot 2501644"
+    harvest: "Crop 2025"
+    from_date: 2025-10-01
+    best_by: "October 2027"
+    best_by_date: 2027-10-31
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The one I said goodbye to"
+  - file: farewell-dates.jpg
+    caption: "Crop 2025, October 2027"
 
 reshoot: []
 

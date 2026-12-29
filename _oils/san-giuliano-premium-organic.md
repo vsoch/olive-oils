@@ -19,8 +19,8 @@ closure_type: capsule
 closure: "A tall gold cap or capsule with SAN GIULIANO around it. I cannot tell from the picture how it opens"
 
 acquired: 2026-11-15
-acquired_from: "Chicago, November 2026 (shop not known)"
-place: ""
+acquired_from: "Eataly in Chicago"
+place: "eataly-chicago"
 price: ""
 blog_posts: []
 
@@ -80,8 +80,8 @@ GIULIANO printed around it.
 
 ## Fun facts
 
-- It is in my picture from Chicago on November 15, 2026, with five other
-  Italian oils.
+- It is from Eataly in Chicago, and it is in my picture from that night,
+  November 15, 2026, with five other Italian oils.
 - I have two San Giuliano bottles and the labels are nothing alike. The other
   one has a modern painting. This one is old-fashioned, with a farmhouse in an
   oval.

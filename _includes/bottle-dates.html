@@ -1,0 +1,116 @@
+{%- comment -%}
+  "The ones I have had": a small table of the bottles whose dates I have a
+  picture of, a plot of the same dates when there are at least two different
+  ones, and the farewell pictures. Reads page.mine, page.farewell_photos and
+  page.farewell_note.
+{%- endcomment -%}
+{%- assign has_harvest = false -%}{%- assign has_made = false -%}{%- assign has_note = false -%}
+{%- assign gone = 0 -%}{%- assign distinct = "" | split: "" -%}{%- assign plotted = 0 -%}
+{%- assign has_line = false -%}{%- assign bye = nil -%}
+{%- assign lo = 99999999999 -%}{%- assign hi = 0 -%}
+{%- for b in page.mine -%}
+  {%- if b.harvest -%}{%- assign has_harvest = true -%}{%- endif -%}
+  {%- if b.made -%}{%- assign has_made = true -%}{%- endif -%}
+  {%- if b.note -%}{%- assign has_note = true -%}{%- endif -%}
+  {%- if b.farewell -%}
+    {%- assign gone = gone | plus: 1 -%}{%- assign bye = b.farewell -%}
+    {%- assign s = b.farewell | date: "%s" | plus: 0 -%}
+    {%- if s < lo -%}{%- assign lo = s -%}{%- endif -%}{%- if s > hi -%}{%- assign hi = s -%}{%- endif -%}
+  {%- endif -%}
+  {%- if b.best_by_date -%}
+    {%- assign plotted = plotted | plus: 1 -%}
+    {%- assign s = b.best_by_date | date: "%s" | plus: 0 -%}
+    {%- unless distinct contains s -%}{%- assign distinct = distinct | push: s -%}{%- endunless -%}
+    {%- if s < lo -%}{%- assign lo = s -%}{%- endif -%}{%- if s > hi -%}{%- assign hi = s -%}{%- endif -%}
+    {%- if b.from_date -%}
+      {%- assign has_line = true -%}
+      {%- assign s = b.from_date | date: "%s" | plus: 0 -%}
+      {%- if s < lo -%}{%- assign lo = s -%}{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="mine" id="mine">
+  <h2>The ones I have had</h2>
+  <p class="count">
+    {%- if page.bottles > page.mine.size %}I have had {{ page.bottles }} of these. {% if page.mine.size == 1 %}This is the one{% else %}These are the {{ page.mine.size }}{% endif %} I have the dates for.{% endif -%}
+    {%- if gone > 0 %} I finished {% if page.farewell_note %}or gave up on {% endif %}{% if gone == 1 %}one{% else %}{{ gone }}{% endif %} and said goodbye on {{ bye | date: "%B %-d, %Y" }}.{% endif -%}
+    {%- if page.farewell_note %} {{ page.farewell_note | escape }}{% endif -%}
+  </p>
+  <p class="count">{% if gone < page.mine.size %}The one I am keeping is often the earliest one. {% endif %}Any that I have not opened yet, or am still using, are not in here.</p>
+  <div class="mine-scroll">
+  <table class="mine-table">
+    <thead><tr><th scope="col">Bottle</th>{% if has_harvest %}<th scope="col">Harvest</th>{% endif %}{% if has_made %}<th scope="col">Bottled or made</th>{% endif %}<th scope="col">Best by</th><th scope="col">Now</th></tr></thead>
+    <tbody>
+    {% for b in page.mine %}
+      <tr>
+        <th scope="row">{{ b.name | escape }}{% if b.note %}<span>{{ b.note | escape }}</span>{% endif %}</th>
+        {% if has_harvest %}<td>{{ b.harvest | default: "–" | escape }}</td>{% endif %}
+        {% if has_made %}<td>{{ b.made | default: "–" | escape }}</td>{% endif %}
+        <td>{% if b.best_by and b.best_by != "" %}{{ b.best_by | escape }}{% else %}No picture of it yet{% endif %}</td>
+        <td>{% if b.farewell %}Farewell, {{ b.farewell | date: "%b %-d, %Y" }}{% else %}Keeping it{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {% if distinct.size > 1 %}
+  {%- assign pad = hi | minus: lo | divided_by: 25 | plus: 1296000 -%}
+  {%- assign lo = lo | minus: pad -%}{%- assign hi = hi | plus: pad -%}
+  {%- assign span = hi | minus: lo -%}
+  <figure class="dates-plot">
+    <figcaption>Best by dates</figcaption>
+    <ul class="dates-key" aria-hidden="true">
+      <li><span class="dot"></span>Said goodbye</li>
+      {% if gone < page.mine.size %}<li><span class="dot kept"></span>Keeping it</li>{% endif %}
+      {% if has_line %}<li><span class="stem"></span>From the harvest or bottling to the best by date</li>{% endif %}
+    </ul>
+    <div class="dates-rows" aria-hidden="true">
+      <div class="dates-grid">
+        {%- assign y0 = lo | date: "%Y" | plus: 0 -%}{%- assign y1 = hi | date: "%Y" | plus: 0 -%}
+        {%- for y in (y0..y1) -%}
+          {%- assign halves = "01,07" | split: "," -%}
+          {%- for m in halves -%}
+            {%- if m == "07" and span > 70000000 -%}{%- continue -%}{%- endif -%}
+            {%- assign s = y | append: "-" | append: m | append: "-01" | date: "%s" | plus: 0 -%}
+            {%- if s > lo and s < hi -%}
+            {%- assign x = s | minus: lo | times: 100.0 | divided_by: span | round: 2 -%}
+            <span class="tick" style="left:{{ x }}%"><b{% if x > 90 %} class="end"{% endif %}>{{ s | date: "%b %Y" }}</b></span>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- if bye -%}
+        {%- assign x = bye | date: "%s" | plus: 0 | minus: lo | times: 100.0 | divided_by: span | round: 2 -%}
+        <span class="bye" style="left:{{ x }}%"><b{% if x > 60 %} class="end"{% endif %}>goodbye day</b></span>
+        {%- endif -%}
+      </div>
+      {% for b in page.mine %}{% if b.best_by_date %}
+      {%- assign s = b.best_by_date | date: "%s" | plus: 0 -%}
+      {%- assign x = s | minus: lo | times: 100.0 | divided_by: span | round: 2 -%}
+      <div class="dates-row" title="{{ b.name | escape }}: best by {{ b.best_by | escape }}{% if b.farewell %}, said goodbye {{ b.farewell | date: '%B %-d, %Y' }}{% else %}, keeping it{% endif %}">
+        <span class="dates-name">{{ b.name | escape }}</span>
+        <span class="dates-track">
+          {%- if b.from_date -%}{%- assign f = b.from_date | date: "%s" | plus: 0 | minus: lo | times: 100.0 | divided_by: span | round: 2 -%}{%- assign w = x | minus: f -%}<span class="stem" style="left:{{ f }}%;width:{{ w }}%"></span>{%- endif -%}
+          <span class="dot{% unless b.farewell %} kept{% endunless %}" style="left:{{ x }}%"></span>
+        </span>
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+    {% if has_line and has_harvest %}<p class="count">When the label only gives a season, like 25/26, I start the line in October.</p>{% endif %}
+  </figure>
+  {% endif %}
+
+  {% if page.farewell_photos %}
+  <h3 id="farewell">Farewell</h3>
+  <div class="photos">
+    {% assign dir = '/assets/photos/' | append: page.slug | append: '/' %}
+    {% for photo in page.farewell_photos %}
+    <figure{% if photo.wide %} class="wide-photo"{% endif %}>
+      <a href="{{ dir | append: photo.file | relative_url }}"><img src="{{ dir | append: photo.file | relative_url }}" alt="{{ page.title | escape }}: {{ photo.caption | escape }}" loading="lazy"></a>
+      <figcaption>{{ photo.caption | escape }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <p class="count"><a href="{{ '/farewells/' | relative_url }}">All of the farewells</a></p>
+  {% endif %}
+</section>

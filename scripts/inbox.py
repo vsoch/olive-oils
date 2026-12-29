@@ -106,8 +106,10 @@ def empty_inbox() -> None:
 
 def index_unsorted() -> int:
     photos = [p for p in UNSORTED.rglob("*") if is_image(p)] if UNSORTED.exists() else []
-    if WORK.exists():
-        shutil.rmtree(WORK)
+    # Only what an earlier run of this script made; anything else here stays.
+    shutil.rmtree(WORK / "preview", ignore_errors=True)
+    for old in WORK.glob("sheet-[0-9][0-9].jpg"):
+        old.unlink()
     if not photos:
         print("Nothing is waiting in originals/unsorted/.")
         return 0

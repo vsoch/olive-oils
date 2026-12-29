@@ -15,13 +15,17 @@ ml: 500
 bottles: 1
 certifications: [DOP Terra di Bari-Bitonto]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: flos-olei, award: "99 out of 100", year: "2026", photo: de-carlo-torre-di-mossa-flos-olei.jpg}
+
 closure_type: "screw-cap"
 closure: "A black ribbed screw cap, with a paper tag around the neck"
 
 acquired: 2026-11-15    # about
 acquired_about: "November 2026"
-acquired_from: "Chicago"
-place: ""
+acquired_from: "Eataly in Chicago"
+place: "eataly-chicago"
 price: ""
 blog_posts: []
 
@@ -71,5 +75,5 @@ guide to olive oils. It says "Really excellent", with 99 out of 100.
 ## Fun facts
 
 - A tenuta is an estate, so the name is the place where the olives grow.
-- I got it in Chicago in November. It is on the same table as my birthday set
+- I got it at Eataly in Chicago in November. It is on the same table as my birthday set
   in the picture, but it was not part of it.

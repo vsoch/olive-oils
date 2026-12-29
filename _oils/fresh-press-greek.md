@@ -16,11 +16,15 @@ ml: 750
 bottles: 1
 certifications: [Non-GMO, Whole30 Approved, Keto, Paleo]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: london, award: "Silver", year: "2025", photo: fresh-press-greek-london.jpg}
+
 closure_type: "tin-spout"
 closure: "A short, wide white plastic cap with ribs. The tin says there is a no drip spout under it"
 
 acquired: 2026-10-03
-acquired_from: "Sprouts"
+acquired_from: "Sprouts, in the East Bay or in Marin"
 place: ""
 price: ""
 blog_posts: []

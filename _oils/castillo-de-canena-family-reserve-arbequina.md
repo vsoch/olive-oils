@@ -15,6 +15,10 @@ ml: 500
 bottles: 1
 certifications: ["Extra Virgin Alliance"]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: flos-olei, award: "100 out of 100, Hall of Fame", year: "2025", photo: castillo-family-reserve-flos-olei.jpg}
+
 closure_type: "screw-cap"
 closure: "A pink screw cap printed with olive leaves"
 

@@ -15,6 +15,17 @@ ml: 500
 bottles: 2
 certifications: [USDA Organic, EU Organic, Kosher, Halal]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: mario-solinas, award: "3rd best olive oil", year: "", photo: atlas-organic-mario-solinas.jpg}
+  - {competition: la, award: "2 gold, 1 silver and 1 bronze", year: "", photo: atlas-organic-los-angeles.jpg}
+  - {competition: great-taste, award: "3 gold medals", year: "", photo: atlas-organic-great-taste.jpg}
+  - {competition: flos-olei, award: "Selected", year: "", photo: atlas-organic-flos-olei.jpg}
+  - {competition: feinschmecker, award: "Selected among the top 50", year: "", photo: atlas-organic-feinschmecker.jpg}
+  - {competition: leone-doro, award: "Grand Mention diploma", year: "", photo: atlas-organic-leone-doro.jpg}
+  - {competition: oil-china, award: "Quality mention", year: "", photo: atlas-organic-oil-china.jpg}
+  - {competition: sial, award: "Selected", year: "", photo: atlas-organic-sial.jpg}
+
 closure_type: "pourer-insert"
 closure: "A black cap with a gold A on top, over a pourer with a little white ball inside"
 
@@ -42,10 +53,37 @@ photos:
     - file: big-back.jpg
       caption: "The back of the 750 ml"
 
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "The 500 ml"
+    made: "July 2025"
+    from_date: 2025-07-01
+    best_by: "July 2028"
+    best_by_date: 2028-07-31
+    farewell: 2026-12-28
+  - name: "The 750 ml"
+    made: "December 2025"
+    from_date: 2025-12-01
+    best_by: "December 2028"
+    best_by_date: 2028-12-31
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The 500 ml, the one I said goodbye to"
+  - file: farewell-back.jpg
+    caption: "And its back"
+  - file: farewell-dates.jpg
+    caption: "The dates"
+
 reshoot: ["back: cropped from the picture of the two back labels"]
 
 # Your comments go under the next line, indented two spaces.
 my_notes: |
+  The awards feel a bit scammy, or markety, to me. I am not convinced they are
+  real, because there are too many of them for what the oil actually tastes
+  like.
+
+  It is the polar opposite of [Sindyanna](/oils/sindyanna-extra-peaceful/).
 
 sources:
   - title: "Atlas Olive Oils (US): our story"

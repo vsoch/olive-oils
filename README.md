@@ -22,11 +22,13 @@ onto the pages of the places and bottles they are about.
 | `_data/stats.yml` | The assumptions behind the stats page | yes |
 | `banner:` at the top of `places.html`, `learning.html`, `timeline.html` and `about.md` | The wide picture at the top of that page (a file in `assets/photos/`) | yes |
 | `_data/favorites.yml` | My favorites month by month (the last month is the current favorite on the main page), the awards and favorite producers | yes |
+| `_data/awards.yml` | The competitions and seals, described | yes |
+| `_data/map.yml` | The points on the map, and which oils go with each | yes |
 | `_data/shelf.yml` | One entry per photo of the whole shelf, with the bottle count | yes |
 | `templates/oil.md` | The blank page, with every field explained | no |
 | `scripts/` | Photo handling and the to-do list | no |
 | `_layouts/`, `_includes/`, `assets/css`, `assets/js` | The site's look | yes |
-| `index.html`, `favorites.html`, `places.html`, `learning.html`, `olives.md`, `shelf.html`, `stats.html`, `timeline.html`, `search.html`, `about.md` | The gallery, favorites, places, learning, the olives of 2012, shelf counts, stats, timeline, search and about pages | yes |
+| `index.html`, `favorites.html`, `places.html`, `learning.html`, `olives.md`, `map.html`, `awards.html`, `shelf.html`, `farewells.html`, `stats.html`, `timeline.html`, `search.html`, `about.md` | The gallery, favorites, places, learning, the olives of 2012, the map, awards, shelf counts, farewells, stats, timeline, search and about pages | yes |
 
 `<oil>` is the same name everywhere: `producer-oil[-harvest]`, lower case
 with hyphens, for example `sciabica-mission-2025`.
@@ -65,6 +67,36 @@ A date you only know roughly still goes in `acquired:` as a real date, so the
 timeline can sort it, and `acquired_about: "Late November 2026"` is what the
 page shows. A place page with `hosted: true` says Hosted instead of Visited.
 
+## Farewells
+
+When a bottle goes, take a picture of its dates first. On its page, `mine`
+has one entry per bottle: `name`, `harvest`, `made`, `best_by` (as printed),
+and `note`. An entry with a `farewell:` date is gone, and one without is one
+you are keeping. Bottles that are unopened or in use do not go in. `best_by_date` and `from_date` are the same dates as YYYY-MM-DD, for the
+plot, which shows up once there are two different best by dates.
+`farewell_photos` is a list like `photos.extra`; `wide: true` gives a picture
+the whole row. The Farewells page fills
+itself in from these. `bottles:` does not change.
+
+## The map
+
+A new oil needs a line under `from` in `_data/map.yml`, and a spot if the town
+is new. If the page has a `place:`, the map already knows where it was bought.
+`bought` is for a shop with no page, or for more than one shop. A place page
+is linked to the map when `spots` has the same name as it, and
+`/map/?view=bought&spot=eataly-toronto` opens the map on one.
+Leaflet and its clustering plugin are in `assets/leaflet/`; the background
+map comes from OpenStreetMap when somebody opens the page.
+
+## Awards
+
+An oil with a medal on the bottle has `awards:`, one line each: `competition`
+(an `id` in `_data/awards.yml`), `award`, `year` (empty when it cannot be
+read), `photo` (a square picture in `assets/photos/awards/`, cut out of a
+bottle picture), and `note`. The Awards page and the oil's page show them.
+Only what is on the bottle counts. The seals on the Awards page come from
+`certifications:`; a new spelling goes under `match` in `_data/awards.yml`.
+
 ## Things you edit by hand
 
 - **Your comments on a bottle**: `my_notes` in its page. Anything written
@@ -88,6 +120,8 @@ The scripts need Python 3 with Pillow:
     python3 -m venv .venv
     .venv/bin/pip install -r scripts/requirements.txt
     .venv/bin/python scripts/status.py
+
+`scripts/check.py` looks for broken links in a built copy of the site.
 
 To preview the site, with Ruby installed:
 

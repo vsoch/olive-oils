@@ -5,7 +5,7 @@ summary: "Four little bottles filled while I waited at a shop in Chicago: Hojibl
 producer: "Old Town Oil"
 producer_kind: shop
 producer_url: "https://www.oldtownoil.com/"
-country: ""
+country: "Spain"
 region: ""
 cultivars: [Hojiblanca, Picual]
 
@@ -76,6 +76,12 @@ my_notes: |
   not find any of them strong in the way the young man set my expectations.
 
 sources:
+  - title: "Old Town Oil: Picual"
+    url: "https://www.oldtownoil.com/products/picual-extra-virgin-olive-oil"
+  - title: "Old Town Oil: Sweet Hojiblanca"
+    url: "https://www.oldtownoil.com/products/sweet-hojiblanca-extra-virgin-olive-oil"
+  - title: "Old Town Oil: Signature"
+    url: "https://www.oldtownoil.com/products/signature-extra-virgin-olive-oil"
   - title: "Old Town Oil: our stores"
     url: "https://www.oldtownoil.com/pages/out-stores"
   - title: "Old Town Oil: frequently asked questions"
@@ -107,7 +113,12 @@ The other two are not olives. Greco is the Italian word for Greek, and that
 is all the sticker gives me. Signature sounds like the shop's own blend, but
 I do not know what is in it.
 
-None of the four has a country, a harvest date or a best by date on it.
+None of the four has a country, a harvest date or a best by date on it, so I
+looked on the shop's website. It says the Picual is from Spain. The Hojiblanca
+they sell now is from Australia! They buy from all over, so I cannot be sure
+that mine was too. The Signature comes from growers on both sides of the
+equator. I could not find the Greco, so I do not know where it is from. With
+that name, maybe Greece?
 
 ## The bottle
 

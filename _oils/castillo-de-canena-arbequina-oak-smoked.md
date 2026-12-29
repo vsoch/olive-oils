@@ -9,7 +9,7 @@ region: "Canena, Jaén, Andalusia"
 cultivars: [Arbequina]
 
 harvest: ""
-best_by: "02/05/2028"
+best_by: "04/20/2027 on my first one"
 size: "250 ml"
 ml: 250
 bottles: 6
@@ -26,9 +26,11 @@ blog_posts:
   - title: "Nash's, La Tourangelle, and Bariani in Marin"
     url: "https://olive-oil-girl.blogspot.com/2026/06/nashs-la-tourangelle-and-bariani-in.html"
 
+back_caption: "The back of the first one I tried"
+
 photos:
   front: front.jpg
-  back: back.jpg
+  back: first-back.jpg
   top: top.jpg
   extra:
     - file: pair.jpg
@@ -37,10 +39,41 @@ photos:
       caption: "The bottles I finished on my trip to Marin. The blue one is on the right"
     - file: set.jpg
       caption: "Two of these and two of the sherry cask one, in July"
+    - file: back.jpg
+      caption: "The back of a newer one, with the smaller printing"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot AG0126"
+    best_by: "April 20, 2027"
+    best_by_date: 2027-04-20
+    note: "The first one I tried"
+  - name: "Lot AG1689"
+    best_by: "February 5, 2028"
+    best_by_date: 2028-02-05
+    farewell: 2026-12-28
+  - name: "Lot AG1689"
+    best_by: "February 5, 2028"
+    best_by_date: 2028-02-05
+    farewell: 2026-12-28
+  - name: "Lot AG1689"
+    best_by: "February 5, 2028"
+    best_by_date: 2028-02-05
+    farewell: 2026-12-28
+  - name: "Lot AH0201"
+    best_by: "April 9, 2028"
+    best_by_date: 2028-04-09
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-four.jpg
+    caption: "The four I said goodbye to"
+  - file: farewell-dates.jpg
+    wide: true
+    caption: "Their dates. Three are from the same lot"
 
 reshoot:
   - "front: cropped from a group picture"
-  - "back: cropped from a group picture"
 
 # Your comments go under the next line, indented two spaces.
 my_notes: |
@@ -94,8 +127,9 @@ smokers helped them choose "different ecological woods, in which oak
 predominates". They also say nothing else is added. Olive Oil Lovers writes
 that the smoking is done in-house.
 
-My bottle does not have a harvest date. The back has a lot number and a best
-before date instead: AG1689, 02/05/2028.
+My bottles do not have a harvest date. The back has a lot number and a best
+before date instead. The first one I tried is AG0126, 04/20/2027, and that is
+the one I am keeping.
 
 ## The bottle
 
@@ -115,6 +149,10 @@ the tree.
 
 ## Fun facts
 
+- The printing on the back has gotten smaller! Compare my first bottle with
+  the newer one in the pictures.
+- My oldest bottle is also slightly lighter. I have not had it in any
+  sunlight, but it could be its age.
 - When I counted my shelf on December 27, 2026 there were six of these.
 - The first one is in a picture from April 26, 2026, standing next to the
   [Family Reserve Arbequina]({{ '/oils/castillo-de-canena-family-reserve-arbequina/' | relative_url }}).

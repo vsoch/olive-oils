@@ -1,0 +1,69 @@
+---
+title: Awards
+permalink: /awards/
+---
+{%- comment -%}
+  Fills itself in from `awards:` and `certifications:` on the oil pages.
+  The competitions and the seals are described in _data/awards.yml.
+{%- endcomment -%}
+{%- assign winners = site.oils | where_exp: "o", "o.awards" | sort: "title" -%}
+{%- assign total = 0 -%}{%- assign best = winners | first -%}
+{%- for o in winners -%}{%- assign total = total | plus: o.awards.size -%}{%- if o.awards.size > best.awards.size -%}{%- assign best = o -%}{%- endif -%}{%- endfor -%}
+<section class="intro">
+  <h1>Awards</h1>
+  <p>A lot of my bottles have medals on them, and I wondered what they are all
+  for. These are cut out of my own pictures. It is only what is on the bottle,
+  so an oil can have won more than you see here. Click a badge to go to the
+  olive oil.</p>
+  <p class="count">{{ total }} badges on {{ winners.size }} olive oils. <a href="{{ best.url | relative_url }}#awards">{{ best.title | escape }}</a> has the most, with {{ best.awards.size }}.</p>
+  <p>More is not always better, though. I am not convinced by all of the ones on
+  the <a href="{{ '/oils/atlas-organic/' | relative_url }}">Atlas</a>, because
+  there are too many for what it tastes like. And then
+  <a href="{{ '/oils/sindyanna-extra-peaceful/' | relative_url }}">Sindyanna</a>
+  has awards so understated that they are hard to read.</p>
+</section>
+
+{% for c in site.data.awards.competitions %}
+<section class="award-group" id="{{ c.id }}">
+  <h2>{{ c.name | escape }}</h2>
+  <p>{{ c.about | escape }}{% if c.source %} <a href="{{ c.source }}">Where I read it</a>{% endif %}</p>
+  <ul class="badges">
+    {% for o in winners %}{% for a in o.awards %}{% if a.competition == c.id %}
+    <li>
+      <a href="{{ o.url | relative_url }}">
+        <img src="{{ '/assets/photos/awards/' | append: a.photo | relative_url }}" alt="" loading="lazy">
+        <strong>{{ a.award | escape }}{% if a.year != "" %}, {{ a.year }}{% endif %}</strong>
+        <span>{{ o.title | escape }}</span>
+        {% if a.note %}<span>{{ a.note | escape }}</span>{% endif %}
+      </a>
+    </li>
+    {% endif %}{% endfor %}{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section class="award-group">
+  <h2>They told me so</h2>
+  <p>These say that they have won something, but not what it was:</p>
+  <ul>
+    {% for w in site.data.awards.words %}{% assign o = site.oils | where: "slug", w.oil | first %}
+    <li><a href="{{ o.url | relative_url }}">{{ o.title | escape }}</a>: "{{ w.says | escape }}"</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="award-group" id="seals">
+  <h2>Seals</h2>
+  <p>A seal is not an award. It says that somebody checked how the oil was
+  made, or where it is from. Click one to see which bottles have it.</p>
+  <ul class="seal-list">
+    {% for seal in site.data.awards.seals %}
+    {%- assign have = "" | split: "" -%}
+    {%- for o in site.oils -%}{%- assign yes = false -%}{%- for s in o.certifications -%}{%- if seal.match contains s -%}{%- assign yes = true -%}{%- endif -%}{%- endfor -%}{%- if yes -%}{%- assign have = have | push: o -%}{%- endif -%}{%- endfor -%}
+    <li><details>
+      <summary><strong>{{ seal.name | escape }}</strong> <span class="n">{{ have.size }} {% if have.size == 1 %}olive oil{% else %}olive oils{% endif %}</span></summary>
+      <p>{% if seal.about != "" %}{{ seal.about | escape }} {% endif %}{% for o in have %}<a href="{{ o.url | relative_url }}">{{ o.title | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    </details></li>
+    {% endfor %}
+  </ul>
+</section>

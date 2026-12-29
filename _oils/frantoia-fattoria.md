@@ -19,7 +19,7 @@ closure_type: "cork-stopper"
 closure: "A cork, sealed under a cream colored wrap"
 
 acquired: 2026-08-25
-acquired_from: "World Market"
+acquired_from: "World Market in Santa Clarita, on my road trip to San Diego"
 place: ""
 price: "$19.99 on the shelf tag"
 blog_posts: []

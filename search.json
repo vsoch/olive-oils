@@ -6,6 +6,7 @@ layout: null
 {%- for oil in site.oils -%}
   {%- unless first -%},{%- endunless -%}{%- assign first = false %}
   {%- assign seals = oil.certifications | join: " " -%}
+  {%- for a in oil.awards -%}{%- assign c = site.data.awards.competitions | where: "id", a.competition | first -%}{%- assign seals = seals | append: " " | append: c.name | append: " " | append: a.award -%}{%- endfor -%}
   {
     "kind": "Bottle",
     "title": {{ oil.title | jsonify }},

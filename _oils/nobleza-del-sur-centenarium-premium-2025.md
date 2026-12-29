@@ -15,6 +15,10 @@ ml: 500
 bottles: 1
 certifications: []
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: flos-olei, award: "99 points", year: "2026", photo: nobleza-centenarium-flos-olei.jpg}
+
 closure_type: "cork-stopper"
 closure: "A stopper with a pale wooden top"
 

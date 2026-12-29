@@ -8,18 +8,18 @@ country: "Italy"
 region: "Bitritto, Bari, Puglia"
 cultivars: [Coratina, Ogliarola Barese]
 
-harvest: "2024/25 for one, and 2025/26 for the other"
-best_by: "August 31, 2027 (the 2025/26 one)"
+harvest: "2024/25 for the oldest, and 2025/26 for the other two"
+best_by: "April 2027 for the oldest, and August 2027 for the other two"
 size: "100 ml"
 ml: 100
-bottles: 2
+bottles: 3
 certifications: ["DOP Terra di Bari-Bitonto"]
 
 closure_type: "screw-cap"
 closure: "A black ribbed screw cap, on a black sleeve with the name in gold"
 
 acquired: 2026-09-14
-acquired_from: ""
+acquired_from: "Eataly in Toronto, and then Eataly in Chicago"
 place: "eataly-toronto"
 price: ""
 blog_posts: []
@@ -29,6 +29,8 @@ photos:
   back: back.jpg
   top: top.jpg
   extra:
+    - file: kept-dates.jpg
+      caption: "My oldest one, with the dates: harvest 24/25, best by 04/2027"
     - file: side.jpg
       caption: "The other side, with the dates"
     - file: birthday-set.jpg
@@ -36,7 +38,34 @@ photos:
     - file: set.jpg
       caption: "With the others from Eataly in Toronto. It is the little one on the left"
     - file: set-chicago.jpg
-      caption: "The second one, in Chicago in November. It is the little one on the right"
+      caption: "In Chicago in November. It is the little one on the right"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "No. 5495"
+    harvest: "24/25"
+    from_date: 2024-10-01
+    best_by: "04/2027"
+    best_by_date: 2027-04-30
+    note: "My oldest one, from Toronto"
+  - name: "No. 1238"
+    harvest: "25/26"
+    from_date: 2025-10-01
+    best_by: "08/2027"
+    best_by_date: 2027-08-31
+    farewell: 2026-12-28
+  - name: "No. 01753"
+    harvest: "25/26"
+    from_date: 2025-10-01
+    best_by: "27 AU 31 (August 31, 2027)"
+    best_by_date: 2027-08-31
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "One of the little ones I said goodbye to"
+  - file: farewell-dates.jpg
+    caption: "The two from 25/26, with two different ways to write the date"
 
 reshoot: ["front: cropped from a group picture"]
 
@@ -91,7 +120,14 @@ The label is in Italian, English and French.
 
 ## Fun facts
 
-- I have two of these, from two cities. The first joined the shelf on
-  September 14, 2026, from Eataly in Toronto. The second is in a picture from
-  Chicago on November 15.
+- I have had three of these. The oldest is from Eataly in
+  Toronto, on September 14, 2026, and it is the one I am keeping. I
+  also got one at Eataly in Chicago.
+- They keep changing how they write the numbers! My 24/25 bottle is
+  number 25BWG 5495. The 25/26 ones have one more letter, BWGD, and first the
+  number still has four digits (1238), and then there is a zero in front
+  (01753).
+- The date changed in the middle of 25/26 also. The oldest says 04/2027, one
+  of the newer ones says 08/2027, and the other says 27 AU 31. That is the year, the month and then the day, so
+  August 31, 2027.
 - It is the smallest bottle in both pictures.

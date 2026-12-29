@@ -19,7 +19,7 @@ closure_type: "tin-spout"
 closure: "A red plastic cap with a ring on top to pull"
 
 acquired: 2026-08-25
-acquired_from: "World Market"
+acquired_from: "World Market in Santa Clarita, on my road trip to San Diego"
 place: ""
 price: "$24.99 for the box of three"
 blog_posts: []

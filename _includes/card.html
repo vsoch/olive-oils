@@ -1,7 +1,7 @@
 {%- comment -%} One bottle in a grid. Pass: oil {%- endcomment -%}
 {%- assign oil = include.oil -%}
 {%- assign cover = oil.photos.front | default: oil.photos.back | default: oil.photos.top -%}
-<li class="card" data-country="{{ oil.country | escape }}" data-producer="{{ oil.producer | escape }}" data-cultivars="{{ oil.cultivars | join: '|' | escape }}">
+<li class="card" data-oil="{{ oil.slug }}" data-country="{{ oil.country | escape }}" data-producer="{{ oil.producer | escape }}" data-cultivars="{{ oil.cultivars | join: '|' | escape }}">
   <a href="{{ oil.url | relative_url }}">
     {% if cover %}
     <img src="{{ '/assets/photos/' | append: oil.slug | append: '/' | append: cover | relative_url }}" alt="" loading="lazy">

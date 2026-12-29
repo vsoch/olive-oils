@@ -19,8 +19,8 @@ closure_type: "screw-cap"
 closure: "The gold foil goes right over the top. The shape of a screw cap shows through it"
 
 acquired: 2026-11-15
-acquired_from: "Chicago, November 2026 (shop not known)"
-place: ""
+acquired_from: "Eataly in Chicago"
+place: "eataly-chicago"
 price: ""
 blog_posts: []
 
@@ -91,5 +91,5 @@ is that it keeps the light out.
 
 - The two ladles have names: "A lecca" and "A cassa".
 - I read the lot number as A12-25, but it is small and I am not sure.
-- It is in my picture from Chicago on November 15, 2026, with five other
-  Italian oils.
+- It is from Eataly in Chicago, and it is in my picture from that night,
+  November 15, 2026, with five other Italian oils.

@@ -38,6 +38,26 @@ photos:
     - file: set-of-four.jpg
       caption: "The second order, a set of four, a month later"
 
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot C25081225G250"
+    made: "December 2025"
+    from_date: 2025-12-01
+    best_by: "December 2028"
+    best_by_date: 2028-12-31
+    farewell: 2026-12-28
+  - name: "Lot C25081225G250"
+    made: "December 2025"
+    from_date: 2025-12-01
+    best_by: "December 2028"
+    best_by_date: 2028-12-31
+    farewell: 2026-12-28
+farewell_note: "These two were rancid."
+farewell_photos:
+  - file: farewell-pair.jpg
+    caption: "The two rancid ones"
+
 reshoot: []
 
 my_notes: |

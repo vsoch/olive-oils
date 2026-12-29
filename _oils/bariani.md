@@ -19,8 +19,8 @@ closure_type: "screw-cap"
 closure: "A white metal screw cap with an arrow and the town, Zamora, printed around it"
 
 acquired: 2026-06-22
-acquired_from: "Nugget Markets"
-place: ""
+acquired_from: "Nugget Markets in Novato"
+place: "nugget-novato"
 price: ""
 blog_posts:
   - title: "Nash's, La Tourangelle, and Bariani in Marin"

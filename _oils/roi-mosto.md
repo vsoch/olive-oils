@@ -19,8 +19,8 @@ closure_type: ""
 closure: ""
 
 acquired: 2026-11-15
-acquired_from: "Chicago, November 2026 (shop not known)"
-place: ""
+acquired_from: "Eataly in Chicago"
+place: "eataly-chicago"
 price: ""
 blog_posts: []
 
@@ -87,6 +87,6 @@ quotation marks.
 - Roi has a second meaning. Their site says "the 'roi', the wheel, is where
   the production of Taggiasca extra virgin olive oil begins". The old water
   wheel is still in their mill, which is now a museum.
-- It is in my picture from Chicago on November 15, 2026, with five other
-  Italian oils. It is standing next to another one from Liguria, the gold
+- It is from Eataly in Chicago, and it is in my picture from that night,
+  November 15, 2026, with five other Italian oils. It is standing next to another one from Liguria, the gold
   [Dinoabbo]({{ '/oils/dinoabbo-taggiasca/' | relative_url }}).

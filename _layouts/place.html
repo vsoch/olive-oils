@@ -7,8 +7,9 @@ layout: default
     <p class="eyebrow">{{ page.kind | escape }}{% if page.city %} · {{ page.city | escape }}{% if page.region %}, {{ page.region | escape }}{% endif %}{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="summary">
-      {% if page.visits and page.visits.size > 0 %}{% if page.hosted %}Hosted{% else %}Visited{% endif %} {% for v in page.visits %}{{ v | date: "%B %-d, %Y" }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}
+      {% if page.visits and page.visits.size > 0 %}{% if page.hosted %}Hosted{% else %}Visited{% endif %} {% for v in page.visits %}{{ v | date: "%B %-d, %Y" }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% elsif page.visits_about %}Visited in {{ page.visits_about | escape }}.{% endif %}
       {% if page.url_site and page.url_site != "" %}<a href="{{ page.url_site }}">Their website</a>{% endif %}
+      {% if site.data.map.spots[page.slug] %}{% if page.url_site and page.url_site != "" %}· {% endif %}<a href="{{ '/map/' | relative_url }}?view=bought&amp;spot={{ page.slug }}">On the map</a>{% endif %}
     </p>
   </header>
 
@@ -44,7 +45,8 @@ layout: default
     {% endif %}
   </div>
 
-  {% assign bought = site.oils | where: "place", page.slug %}
+  {% assign bought = "" | split: "" %}
+  {% for oil in site.oils %}{% assign shops = site.data.map.bought[oil.slug] %}{% if oil.place == page.slug or shops contains page.slug %}{% assign bought = bought | push: oil %}{% endif %}{% endfor %}
   {% if bought.size > 0 %}
   <section class="from-here">
     <h2>Bought here</h2>

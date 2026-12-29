@@ -15,6 +15,11 @@ ml: 250
 bottles: 1
 certifications: [USDA Organic, Fair Trade]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: biol, award: "Gold", year: "", photo: sindyanna-extra-peaceful-biol.jpg, note: "I think it says 2022"}
+  - {competition: olive-japan, award: "Gold", year: "2023", photo: sindyanna-extra-peaceful-olive-japan.jpg}
+
 closure_type: "screw-cap"
 closure: "A black screw cap, with the name printed in gold on the neck below it"
 
@@ -46,8 +51,13 @@ reshoot: ["front: cropped from a picture of the two bottles, and the cap is cut 
 
 # Your comments go under the next line, indented two spaces.
 my_notes: |
+  This one feels more authentic, and low key. The printing on the label looks
+  like it came from an inkjet, and the awards are understated and hard to read.
+  It is the polar opposite of [Atlas](/oils/atlas-organic/).
 
 sources:
+  - title: "Sindyanna of Galilee: international awards"
+    url: "https://www.sindyanna.com/about-us/international-awards/"
   - title: "Sindyanna of Galilee: overview"
     url: "https://www.sindyanna.com/about-us/overview/"
   - title: "Sindyanna of Galilee: organic EVOO"
@@ -97,6 +107,10 @@ two pages do not say so outright.
 
 There is no harvest date on it.
 
+The BIOL on the label is Premio BIOL, a prize in Italy for organic oils. They
+keep winning it! Their awards page lists a gold for this one in 2025 and again
+in 2026.
+
 ## The bottle
 
 A tall, slim bottle of dark green glass with a step at the shoulder, 250
@@ -106,7 +120,7 @@ different painted pattern.
 
 A side panel is headed "Taste of Fair Trade" and has a small photo of two
 women smiling. Under it are two stickers, a white one that says BIOL and a
-gold medal dated 2023. The cap is black, and the neck says Sindyanna of
+gold medal from Olive Japan 2023. The cap is black, and the neck says Sindyanna of
 Galilee in gold.
 
 The gift box is plain cardboard with a window, and a strip of the same

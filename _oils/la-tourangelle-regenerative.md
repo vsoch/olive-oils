@@ -9,7 +9,7 @@ region: "Peloponnese"
 cultivars: [Koroneiki]
 
 harvest: ""
-best_by: ""
+best_by: "13 Jul 2027 on the one I kept"
 size: "500 ml"
 ml: 500
 bottles: 2
@@ -39,9 +39,28 @@ photos:
       caption: "Looking straight down into the spout"
     - file: set.jpg
       caption: "With the three bigger La Tourangelle tins I tried after it"
+    - file: kept-dates.jpg
+      caption: "The bottom of the older one, which I am keeping. It says Product of Greece"
 
-reshoot:
-  - "bottom: the back says the country and the best by date are stamped near each other, and I have no picture of them"
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot 0132602"
+    best_by: "July 13, 2027"
+    best_by_date: 2027-07-13
+    note: "Says Product of Greece"
+  - name: "Lot 1172602"
+    best_by: "October 27, 2027"
+    best_by_date: 2027-10-27
+    farewell: 2026-12-28
+    note: "Does not say it"
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The one I said goodbye to"
+  - file: farewell-dates.jpg
+    caption: "Its bottom. No Product of Greece on this one"
+
+reshoot: []
 
 # Your comments go under the next line, indented two spaces.
 my_notes_about: taste
@@ -117,9 +136,9 @@ the soil healthier than it was, "down to the microbes in the soil". The
 round seal with an R on the front says "Certified Regenified", which from
 what I can tell is the name of the certifier.
 
-The back also says "country of origin is located near best by date". I do
-not have a picture of either one, so I think they are stamped on the
-bottom.
+The back also says "country of origin is located near best by date", and
+both are stamped on the bottom. Here is something interesting. My older tin
+says Product of Greece there, and on the newer one that line is gone.
 
 ## The bottle
 

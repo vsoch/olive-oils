@@ -19,8 +19,8 @@ closure_type: "screw-cap"
 closure: "A black ribbed cap, on a black sleeve with a gold band"
 
 acquired: 2026-11-15
-acquired_from: "Chicago, November 2026 (shop not known)"
-place: ""
+acquired_from: "Eataly in Chicago"
+place: "eataly-chicago"
 price: ""
 blog_posts: []
 
@@ -89,5 +89,5 @@ lot. Mine says "BOTTLE 0030". The bottles are numbered!
 - The best before date is printed "JL 16 2028". I take JL to be July.
 - The lot is EN17GWD, in case anyone at Centonze is wondering where bottle
   0030 went.
-- It is in my picture from Chicago on November 15, 2026, with five other
-  Italian oils. I took the picture of the back label on December 27.
+- It is from Eataly in Chicago, and it is in my picture from that night,
+  November 15, 2026, with five other Italian oils. I took the picture of the back label on December 27.

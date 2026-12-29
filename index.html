@@ -5,14 +5,7 @@ title: Bottles
 {%- assign countries = site.oils | map: "country" | compact | uniq | sort -%}
 {%- comment -%} A blend such as "Spain, Chile and Portugal" can be picked in the filter, but it is three countries and not one more. {%- endcomment -%}
 {%- assign all_countries = countries | join: "|" | prepend: "|" | replace: "||", ""  | replace: " and ", "|" | replace: ", ", "|" | split: "|" | uniq -%}
-{%- assign producers = site.oils | map: "producer" | compact | uniq | sort_natural -%}
-{%- assign all_cultivars = "" -%}
-{%- for oil in site.oils -%}
-  {%- for c in oil.cultivars -%}
-    {%- assign all_cultivars = all_cultivars | append: c | append: "|" -%}
-  {%- endfor -%}
-{%- endfor -%}
-{%- assign cultivars = all_cultivars | split: "|" | uniq | sort -%}
+
 
 
 {%- assign fav_months = site.data.favorites.months | sort: "month" -%}
@@ -44,38 +37,13 @@ title: Bottles
   <p class="count">
     {% if oils.size == 0 %}Nothing here yet. The first ones are coming!
     {% elsif oils.size == 1 %}One olive oil so far.
-    {% else %}{{ oils.size }} olive oils so far, from {{ all_countries.size }} {% if all_countries.size == 1 %}country{% else %}countries{% endif %}.
+    {% else %}{{ oils.size }} olive oils so far, from {{ all_countries.size }} {% if all_countries.size == 1 %}country{% else %}countries{% endif %}. Some of them have <a href="{{ '/awards/' | relative_url }}">awards</a>!
     {% endif %}
   </p>
 </section>
 
 {% if oils.size > 0 %}
-<form class="filters" id="filters">
-  <label>Country
-    <select name="country">
-      <option value="">All</option>
-      {% for c in countries %}<option>{{ c | escape }}</option>{% endfor %}
-    </select>
-  </label>
-  <label>Producer or shop
-    <select name="producer">
-      <option value="">All</option>
-      {% assign kinds = "producer|brand|shop" | split: "|" %}{% assign names = "Producers|Brands|Shops" | split: "|" %}
-      {% for k in kinds %}
-      <optgroup label="{{ names[forloop.index0] }}">
-        {% for p in producers %}{% if p != "" %}{% assign one = site.oils | where: "producer", p | first %}{% assign kind = one.producer_kind | default: "producer" %}{% if kind == k %}<option value="{{ p | escape }}">{{ p | split: " (" | first | escape }}</option>{% endif %}{% endif %}{% endfor %}
-      </optgroup>
-      {% endfor %}
-    </select>
-  </label>
-  <label>Olive
-    <select name="cultivar">
-      <option value="">All</option>
-      {% for c in cultivars %}<option>{{ c | escape }}</option>{% endfor %}
-    </select>
-  </label>
-  <p class="filter-count" id="filter-count" aria-live="polite"></p>
-</form>
+{% include filters.html %}
 
 <ul class="cards" id="cards">
   {% for oil in oils %}{% include card.html oil=oil %}{% endfor %}

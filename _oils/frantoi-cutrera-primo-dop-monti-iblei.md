@@ -15,6 +15,10 @@ ml: 250
 bottles: 1
 certifications: ["DOP Monti Iblei"]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: la, award: "Gold", year: "2025", photo: frantoi-cutrera-dop-la.jpg}
+
 closure_type: capsule
 closure: "A pale yellow capsule over the whole top, with the Monti Iblei seal around the neck. My picture does not show what is under it"
 

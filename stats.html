@@ -3,7 +3,7 @@ title: Stats
 permalink: /stats/
 ---
 {%- assign c = site.data.stats -%}
-{%- assign latest = site.data.shelf | last -%}
+{%- assign latest = site.data.shelf | where_exp: "e", "e.count" | last -%}
 
 {%- comment -%} What the pages add up to: every oil with a size, times its bottles. {%- endcomment -%}
 {%- assign cat_bottles = 0 -%}{%- assign cat_ml = 0 -%}{%- assign cat_oils = 0 -%}

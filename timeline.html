@@ -72,7 +72,7 @@ banner_alt: "Green hills in February"
   {%- assign month_date = key | append: "-01" -%}
 
   {%- assign shelf_entry = nil -%}
-  {%- for entry in site.data.shelf -%}{%- assign k = entry.date | date: "%Y-%m" -%}{%- if k == key -%}{%- assign shelf_entry = entry -%}{%- endif -%}{%- endfor -%}
+  {%- for entry in site.data.shelf -%}{%- assign k = entry.date | date: "%Y-%m" -%}{%- if k == key and entry.count -%}{%- assign shelf_entry = entry -%}{%- endif -%}{%- endfor -%}
 
   {%- assign fav = nil -%}
   {%- for m in site.data.favorites.months -%}{%- assign k = m.month | date: "%Y-%m" -%}{%- if k == key -%}{%- assign fav = m -%}{%- endif -%}{%- endfor -%}

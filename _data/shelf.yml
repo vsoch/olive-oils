@@ -4,7 +4,8 @@
 #   approx  true when the count is an estimate, with `range` saying how wide
 #   note    anything that makes the count shaky
 #   photos  files in assets/photos/shelf/, or [] when there is no picture
-# The stats page uses the last entry.
+#   partial true for a picture of only part of it, with no count
+# The stats page uses the last entry that has a count.
 - date: 2026-03-14
   photos: ["2026-03-14.jpg"]
   count: 9
@@ -39,3 +40,7 @@
   count: 183
   by: hand
   note: "Counted by hand: 40 on the top shelf, 58 on the middle, 34 on the bottom, and 51 that did not fit."
+- date: 2026-12-28
+  photos: ["2026-12-28.jpg"]
+  partial: true
+  note: "This is not all of them! I am starting to organize the shelves and take out the duplicates, and a lot of bottles are still on my table."

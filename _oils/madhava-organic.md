@@ -10,11 +10,15 @@ region: ""
 cultivars: []
 
 harvest: ""
-best_by: ""
+best_by: "09/15/27"
 size: "1 liter"
 ml: 1000
 bottles: 2
 certifications: [USDA Organic, Non-GMO Project Verified, Kosher]
+
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: clean-label, award: "Purity Award", year: "", photo: madhava-purity.jpg}
 
 closure_type: "tin-spout"
 closure: "A black screw cap on a tall white tin"
@@ -32,6 +36,19 @@ photos:
   extra:
     - file: side.jpg
       caption: "The side, with their story"
+
+# The ones I have pictures of the dates for. With a `farewell` date it is
+# gone; without one I am keeping it. See README.md, "Farewells".
+mine:
+  - name: "Lot 25260C"
+    best_by: "September 15, 2027"
+    best_by_date: 2027-09-15
+    farewell: 2026-12-28
+farewell_photos:
+  - file: farewell-front.jpg
+    caption: "The one I said goodbye to"
+  - file: farewell-dates.jpg
+    caption: "The date is on the top"
 
 reshoot: []
 
@@ -62,8 +79,8 @@ and Denver himself, in a pickup truck he had bought for $80.
 
 The back label says "Product of Tunisia" and then "Bottled in Italy". That
 is all it says about where the oil is from. There is no olive variety, and
-I did not find a harvest date or a best-by date on the three sides I
-photographed.
+I did not find a harvest date. The best by date is on the top, next to the
+cap. It says 091527, with no spaces.
 
 What the tin talks about instead is testing. The side says "We test our
 products for hundreds of harmful environmental and industrial contaminants

@@ -15,6 +15,11 @@ ml: 250
 bottles: 1
 certifications: [Fair Trade]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: olive-japan, award: "Gold", year: "2023", photo: sindyanna-extra-unified-olive-japan.jpg}
+  - {competition: athena, award: "Silver", year: "2023", photo: sindyanna-extra-unified-athena.jpg}
+
 closure_type: "screw-cap"
 closure: "A black screw cap, with the name printed in gold on the neck below it"
 
@@ -98,8 +103,8 @@ each letter cut from a different painted pattern.
 
 A pale green band at the bottom says "House Blend", and under it,
 "Produced Collaboratively by Arab & Jewish Women in Israel". On the side
-there is a gold medal sticker dated 2023 and a second round seal that I
-cannot read.
+there is a gold medal from Olive Japan 2023, and next to it a small pink one
+shaped like a drop that says Athena Silver 2023.
 
 I could not find out who designed the labels.
 

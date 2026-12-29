@@ -19,8 +19,8 @@ closure_type: "pourer-insert"
 closure: "A black screw cap with gold rings. The ring says CON SALVAGOCCE, which is Italian for with a drip-stop"
 
 acquired: 2026-06-22
-acquired_from: "Nugget Markets"
-place: ""
+acquired_from: "Nugget Markets in Novato"
+place: "nugget-novato"
 price: ""
 blog_posts:
   - title: "Nash's, La Tourangelle, and Bariani in Marin"

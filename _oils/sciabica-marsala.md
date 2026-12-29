@@ -15,6 +15,10 @@ ml: 1328    # two of 100 ml and one of 3785 ml, on average
 bottles: 3
 certifications: []
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: unnamed, award: "Gold medal award", year: "", photo: sciabica-marsala-gold.jpg}
+
 closure_type: "screw-cap"
 closure: "A gold metal screw cap on a very small bottle"
 

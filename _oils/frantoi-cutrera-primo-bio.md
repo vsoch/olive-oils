@@ -15,12 +15,16 @@ ml: 500
 bottles: 1
 certifications: [Organic]
 
+# What is on the bottle itself. The pictures are in assets/photos/awards/.
+awards:
+  - {competition: biol, award: "Extra Gold", year: "2024", photo: frantoi-cutrera-bio-biol.jpg}
+
 closure_type: capsule
 closure: "A pale yellow capsule over the whole top, the same as the small Primo. My picture does not show what is under it"
 
 acquired: 2026-11-15
-acquired_from: "Chicago, November 2026 (shop not known)"
-place: ""
+acquired_from: "Eataly in Chicago"
+place: "eataly-chicago"
 price: ""
 blog_posts: []
 
@@ -84,5 +88,5 @@ and the olive tree and the name Cutrera are there.
 
 - Extra Gold is a real medal at Premio Biol. Their own listing shows Primo Bio
   winning it again in 2026, with a score of 87.
-- It is in my picture from Chicago on November 15, 2026, with five other
-  Italian oils. It is the tallest of the six.
+- It is from Eataly in Chicago, and it is in my picture from that night,
+  November 15, 2026, with five other Italian oils. It is the tallest of the six.

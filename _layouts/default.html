@@ -6,13 +6,15 @@
   <title>{% if page.title and page.url != "/" %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/olive.svg' | relative_url }}">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
       <a class="site-title" href="{{ '/' | relative_url }}"><img src="{{ '/assets/olive.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
-      <nav aria-label="Site">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Site">
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/awards/" or page.collection == "oils" %} aria-current="{% if page.url == "/" %}page{% else %}true{% endif %}"{% endif %}>Bottles</a>
         <a href="{{ '/favorites/' | relative_url }}"{% if page.url == "/favorites/" %} aria-current="{% if page.url == "/favorites/" %}page{% else %}true{% endif %}"{% endif %}>Favorites</a>
         <a href="{{ '/places/' | relative_url }}"{% if page.url contains "/places/" %} aria-current="{% if page.url == "/places/" %}page{% else %}true{% endif %}"{% endif %}>Places</a>
@@ -28,6 +30,13 @@
       </nav>
     </div>
   </header>
+  <script>
+    document.querySelector(".menu-button").addEventListener("click", function () {
+      var open = document.querySelector(".site-header").classList.toggle("open");
+      this.setAttribute("aria-expanded", open);
+      this.textContent = open ? "Close" : "Menu";
+    });
+  </script>
 
   {% if page.banner %}<img class="banner" src="{{ '/assets/photos/' | append: page.banner | relative_url }}" alt="{{ page.banner_alt | escape }}"{% if page.banner_focus %} style="object-position: {{ page.banner_focus }}{% if page.banner_shape %}; aspect-ratio: {{ page.banner_shape }}{% endif %}"{% endif %}>{% endif %}
 

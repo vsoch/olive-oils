@@ -21,10 +21,10 @@ title: Bottles
     {% endif %}
   </a>
   <div class="favorite-text">
-    <p class="eyebrow">My current favorite · {{ fav_month.month | date: "%B %Y" }}</p>
+    <p class="eyebrow">My current favorite<span class="not-phone"> · {{ fav_month.month | date: "%B %Y" }}</span></p>
     <h2><a href="{{ oil.url | relative_url }}">{{ oil.title | escape }}</a></h2>
     <p>{{ oil.summary | escape }}</p>
-    <p class="favorite-more"><a href="{{ '/favorites/' | relative_url }}">All of my favorites, month by month</a></p>
+    <p class="favorite-more"><a href="{{ '/favorites/' | relative_url }}">All of my favorites<span class="not-phone">, month by month</span></a></p>
   </div>
 </section>
 {% endif %}{% endfor %}

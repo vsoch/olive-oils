@@ -1,0 +1,26 @@
+{%- comment -%}
+  Plain links, so nothing from these sites is loaded until somebody clicks.
+  assets/js/share.js shows the two buttons when the browser can use them.
+{%- endcomment -%}
+{%- if page.url != "/404.html" -%}
+{%- assign s_title = page.title | default: site.title -%}
+{%- if page.url == "/" -%}{%- assign s_title = site.title -%}{%- elsif page.collection == nil -%}{%- assign s_title = s_title | append: " · " | append: site.title -%}{%- endif -%}
+{%- assign s_url = page.url | absolute_url -%}
+{%- assign u = s_url | url_encode -%}
+{%- assign t = s_title | url_encode | replace: "+", "%20" -%}
+{%- assign both = s_title | append: " " | append: s_url | url_encode | replace: "+", "%20" -%}
+{%- if page.collection == "oils" -%}{%- assign s_file = page.photos.front | default: page.photos.back -%}{%- else -%}{%- assign s_file = nil -%}{%- endif -%}
+<aside class="share" aria-label="Share this page" data-title="{{ s_title | escape }}" data-url="{{ s_url }}">
+  <span class="share-name">Share this page</span>
+  <button type="button" class="share-phone" hidden>Share…</button>
+  <button type="button" class="share-copy" hidden>Copy link</button>
+  <a href="https://bsky.app/intent/compose?text={{ both }}" target="_blank" rel="noopener">Bluesky</a>
+  <a href="https://share.joinmastodon.org/#text={{ both }}" target="_blank" rel="noopener">Mastodon</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener">Facebook</a>
+  {% if s_file %}{% assign media = "/assets/photos/" | append: page.slug | append: "/" | append: s_file | absolute_url | url_encode %}<a href="https://www.pinterest.com/pin/create/button/?url={{ u }}&amp;media={{ media }}&amp;description={{ t }}" target="_blank" rel="noopener">Pinterest</a>{% endif %}
+  <a href="https://www.reddit.com/submit?url={{ u }}&amp;title={{ t }}" target="_blank" rel="noopener">Reddit</a>
+  <a href="https://x.com/intent/post?url={{ u }}&amp;text={{ t }}" target="_blank" rel="noopener">X</a>
+  <a href="mailto:?subject={{ t }}&amp;body={{ both }}">Email</a>
+</aside>
+<script src="{{ '/assets/js/share.js' | relative_url }}" defer></script>
+{%- endif -%}

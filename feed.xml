@@ -1,0 +1,42 @@
+---
+layout: null
+permalink: /feed.xml
+---
+{%- comment -%}
+  The oils by the day they joined the shelf and the places by the last visit,
+  newest first. A place with no visit date is left out.
+{%- endcomment -%}
+{%- assign keys = "" -%}
+{%- for oil in site.oils -%}{%- if oil.acquired -%}{%- capture k -%}{{ oil.acquired | date: "%Y-%m-%d" }}|{{ oil.url }}{%- endcapture -%}{%- assign keys = keys | append: k | append: "," -%}{%- endif -%}{%- endfor -%}
+{%- for place in site.places -%}{%- assign last = place.visits | last | default: place.visits_about -%}{%- if last -%}{%- capture k -%}{{ last | date: "%Y-%m-%d" }}|{{ place.url }}{%- endcapture -%}{%- assign keys = keys | append: k | append: "," -%}{%- endif -%}{%- endfor -%}
+{%- assign keys = keys | split: "," | sort | reverse -%}
+{%- assign everything = site.oils | concat: site.places -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ '/' | absolute_url }}</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <description>New olive oils on my shelf, and the places I went to find them.</description>
+    <language>en-us</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    {% for key in keys %}{% assign parts = key | split: "|" %}{% assign item = everything | where: "url", parts[1] | first %}
+    {%- if item.collection == "oils" -%}
+      {%- assign file = item.photos.front | default: item.photos.back | default: item.photos.top -%}
+      {%- assign text = item.summary -%}
+    {%- else -%}
+      {%- assign file = item.photos.first.file -%}
+      {%- capture text -%}{{ item.kind }}{% if item.city %} in {{ item.city }}{% if item.region %}, {{ item.region }}{% endif %}{% endif %}.{%- endcapture -%}
+    {%- endif -%}
+    {%- capture html -%}{% if file %}<p><img src="{{ '/assets/photos/' | append: item.slug | append: '/' | append: file | absolute_url }}" alt="" width="400"></p>{% endif %}<p>{{ text | escape }}</p>{%- endcapture %}
+    <item>
+      <title>{{ item.title | xml_escape }}</title>
+      <link>{{ item.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ item.url | absolute_url }}</guid>
+      <pubDate>{{ parts[0] | date_to_rfc822 }}</pubDate>
+      <category>{% if item.collection == "oils" %}Olive oil{% else %}Place{% endif %}</category>
+      <description>{{ html | xml_escape }}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

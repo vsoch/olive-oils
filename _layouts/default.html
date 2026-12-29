@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.url != "/" %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
+  {% include social-tags.html %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/olive.svg' | relative_url }}">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
@@ -42,12 +42,14 @@
 
   <main class="wrap">
     {{ content }}
+    {% include share.html %}
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p>All of these bottles have been on my shelf or my desk at one point. The rest of what I do is at
       <a href="{{ site.main_site }}">vsoch.github.io</a>.</p>
+      <p>Follow along: <a href="{{ '/feed.xml' | relative_url }}">RSS</a>{% for f in site.follow %} · <a href="{{ f.url }}" rel="me">{{ f.name | escape }}</a>{% endfor %}</p>
     </div>
   </footer>
   <script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>

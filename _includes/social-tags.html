@@ -1,0 +1,23 @@
+{%- comment -%} What a link to this page looks like when somebody shares it: the title, a sentence, and a picture. {%- endcomment -%}
+{%- assign s_title = page.title | default: site.title -%}
+{%- if page.url == "/" -%}{%- assign s_title = site.title -%}{%- endif -%}
+{%- assign s_text = page.summary | default: site.description -%}
+{%- assign s_photo = page.banner | default: "banners/learning.jpg" -%}
+{%- if page.collection == "oils" -%}
+  {%- assign s_file = page.photos.front | default: page.photos.back | default: page.photos.top -%}
+  {%- if s_file -%}{%- assign s_photo = page.slug | append: "/" | append: s_file -%}{%- endif -%}
+{%- elsif page.collection == "places" -%}
+  {%- capture s_text -%}{{ page.kind }}{% if page.city %} in {{ page.city }}{% if page.region %}, {{ page.region }}{% endif %}{% endif %}. One of the places I have gone for olive oil.{%- endcapture -%}
+  {%- if page.photos.first.file -%}{%- assign s_photo = page.slug | append: "/" | append: page.photos.first.file -%}{%- endif -%}
+{%- endif -%}
+{%- assign s_image = "/assets/photos/" | append: s_photo | absolute_url -%}
+<meta name="description" content="{{ s_text | strip_html | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="{% if page.collection %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ s_title | escape }}">
+  <meta property="og:description" content="{{ s_text | strip_html | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ s_image }}">
+  <meta name="twitter:card" content="{% if page.collection == "oils" %}summary{% else %}summary_large_image{% endif %}">

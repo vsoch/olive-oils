@@ -26,18 +26,15 @@ sources:
   <h2>{{ kind.title | escape }} <span class="tops-n">{{ oils.size }}</span></h2>
   {% if kind.text and kind.text != "" %}<p class="tops-text">{{ kind.text | escape }}</p>{% endif %}
   <div class="photos tops-photos">
-    {% for oil in oils %}
+    {% for oil in oils %}{% if oil.photos.top %}
     <figure>
-      {% if oil.photos.top %}
       {%- capture src -%}{{ '/assets/photos/' | append: oil.slug | append: '/' | append: oil.photos.top | relative_url }}{%- endcapture -%}
       <a href="{{ src }}"><img src="{{ src }}" alt="The top of the {{ oil.title | escape }} bottle" loading="lazy"></a>
-      {% else %}
-      <div class="card-blank" aria-hidden="true"></div>
-      {% endif %}
       <figcaption><a href="{{ oil.url | relative_url }}">{{ oil.title | escape }}</a>{% if oil.closure and oil.closure != "" %}<br>{{ oil.closure | escape }}{% endif %}</figcaption>
     </figure>
-    {% endfor %}
+    {% endif %}{% endfor %}
   </div>
+  {% for oil in oils %}{% unless oil.photos.top %}<p class="count">I do not have a good picture of the top of <a href="{{ oil.url | relative_url }}">{{ oil.title | escape }}</a> yet.{% if oil.closure and oil.closure != "" %} {{ oil.closure | escape }}.{% endif %}</p>{% endunless %}{% endfor %}
 </section>
   {% endif %}
 {% endfor %}

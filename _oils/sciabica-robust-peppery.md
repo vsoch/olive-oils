@@ -31,6 +31,7 @@ blog_posts:
 photos:
   front: front.jpg
   back: back.jpg
+  top: top.jpg
   extra:
     - file: side.jpg
       caption: "The other side of the big one"

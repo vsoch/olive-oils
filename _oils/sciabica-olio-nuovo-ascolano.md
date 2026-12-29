@@ -30,6 +30,7 @@ back_caption: "The backs of three Olio Nuovos. This one is in the middle"
 photos:
   front: front.jpg
   back: back.jpg
+  top: top.jpg
   extra: []
 
 reshoot: ["front: the top of the bottle is cut off"]

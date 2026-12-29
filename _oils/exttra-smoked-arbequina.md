@@ -16,8 +16,8 @@ ml: 250
 bottles: 1
 certifications: []
 
-closure_type: capsule
-closure: "A black capsule with a pull tab. My picture does not show what is under it"
+closure_type: "screw-cap"
+closure: "A black screw cap"
 
 acquired: 2026-07-08
 acquired_from: ""
@@ -28,6 +28,7 @@ blog_posts: []
 photos:
   front: front.jpg
   back: back.jpg
+  top: top.jpg
   extra:
     - file: side.jpg
       caption: "The side, with the logo in its box and the barcode"
@@ -35,7 +36,6 @@ photos:
 reshoot:
   - "front: taken in the dark under blue lights"
   - "back: taken in the dark under blue lights"
-  - "top: the capsule is only a black shape in these pictures"
 
 # Your comments go under the next line, indented two spaces.
 my_notes: |

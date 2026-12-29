@@ -28,6 +28,7 @@ blog_posts: []
 photos:
   front: front.jpg
   back: back.jpg
+  top: top.jpg
   extra:
     - file: side.jpg
       caption: "The other side, with one drop out of three filled in"

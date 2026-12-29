@@ -16,7 +16,7 @@ bottles: 2
 certifications: []
 
 closure_type: "tap"
-closure: "A box with a tap. The bottle before it had a black screw cap"
+closure: "A box with a tap, and drawings on the back for how to get it out. The bottle before it had a black screw cap"
 
 acquired: 2026-05-18
 acquired_from: ""
@@ -29,12 +29,12 @@ blog_posts:
 photos:
   front: front.jpg
   back: back.jpg       # all Sciabica's boxes have this same side panel
+  top: top.jpg
   extra:
     - file: bottle.jpg
       caption: "The bottle from the tasting room, pressed November 2025"
 
 reshoot:
-  - "top: the tap is cut off at the edge of the box picture"
 
 # Your comments go under the next line, indented two spaces.
 my_notes: |

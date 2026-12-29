@@ -34,11 +34,12 @@ blog_posts:
 photos:
   front: front.jpg
   back: back.jpg
+  top: top.jpg
   extra:
     - file: set.jpg
       caption: "With the Picual, the evening I got them"
 
-reshoot: ["front: cropped from a group picture", "top: the top of the tin is cut off in the picture"]
+reshoot: ["front: cropped from a group picture"]
 
 # Your comments go under the next line, indented two spaces.
 my_notes_about: taste

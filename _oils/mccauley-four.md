@@ -28,6 +28,7 @@ no_back: true
 
 photos:
   front: front.jpg
+  top: top.jpg
   extra: []
 
 reshoot: []
